@@ -9,6 +9,7 @@ L = [
  "You approve with one tap, from anywhere.",
  "And the minutes go straight into their honey bank.",
  "When time's up, the apps lock again. No nagging needed.",
+ "Every good day grows their own little world. A hundred and twenty-eight to explore!",
  "BeeZee. Chores first, screen time after. Try it free.",
 ]
 for i, t in enumerate(L):
