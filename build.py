@@ -64,11 +64,13 @@ def href(name: str, suffix: str) -> str:
 
 def switcher(name: str, code: str) -> str:
     items = "".join(
-        f'<a href="{href(name, suf)}" hreflang="{hl}" lang="{hl}" data-lang="{c}"{" aria-current=\"true\"" if c == code else ""}>{label}</a>'
+        f'<a href="./{href(name, suf)}" hreflang="{hl}" lang="{hl}" data-lang="{c}"{" aria-current=\"true\"" if c == code else ""}>{label}</a>'
         for c, suf, label, hl in i18n.LANGS)
     here = next(label for c, _, label, _ in i18n.LANGS if c == code)
-    return f'<details class="lang"><summary aria-label="Language"><svg><use href="#i-globe"/></svg><span>{here}</span></summary><div class="lang-menu">{items}</div></details>'
+    return f'<details class="lang"><summary aria-label="Language"><svg><use href="#i-globe"/></svg><span>{here}</span></summary><div class="lang-menu">{items}</div></details>' + REMEMBER
 
+
+REMEMBER = """<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-menu a');if(a)try{localStorage.setItem('bz-lang',a.getAttribute('data-lang'))}catch(_){}});</script>"""
 
 DETECT = """<script>(function(){try{if(localStorage.getItem('bz-lang'))return;var m={es:'es',fr:'fr',hi:'hi',ja:'ja',ko:'ko',ru:'ru'};var ls=navigator.languages||[navigator.language];for(var i=0;i<ls.length;i++){var l=(ls[i]||'').toLowerCase();if(l.indexOf('en')===0)return;if(l.indexOf('zh')===0){location.replace(/hant|tw|hk|mo/.test(l)?'zh-hant.html':'zh-hans.html');return;}var b=l.split('-')[0];if(m[b]){location.replace(m[b]+'.html');return;}}}catch(e){}})();</script>"""
 
