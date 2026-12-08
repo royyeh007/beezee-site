@@ -69,7 +69,7 @@ consent, we delete it.
 | For each child's phone: its type (iPhone or Android), whether app locking is allowed, how many apps are chosen, whether uninstall protection is on, the app language, and when it was last seen | Child's device | To show parents whether the lock is working |
 | Push notification tokens | Each phone | To send notices (for example "Leo finished his homework") and to apply a lock at once |
 | Account identifiers created by BeeZee | Everyone | To keep each family's information separate and secure |
-| Subscription status and renewal date | Parent | To know whether BeeZee Family is active. Payment details stay with Apple or Google; we never see your card |
+| Subscription status, renewal date and purchase history, received from Apple or Google through RevenueCat, together with technical details RevenueCat's software collects (IP address, device and system version, app version, store country) | Parent | To know whether BeeZee Family is active. Payment details stay with Apple or Google; we never see your card |
 | Technical logs, including IP addresses, kept by our hosting provider | Everyone | To keep the service secure and fix problems |
 
 We do **not** collect: location, contacts, messages, browsing or app usage
@@ -99,6 +99,7 @@ it:
 | Provider | What it does | Where |
 | --- | --- | --- |
 | Supabase, Inc. | Hosts our database, sign-in and file storage | United States (Ohio) |
+| RevenueCat, Inc. | Manages subscription status. Receives a random family identifier and the purchase history, never names or email addresses | United States |
 | Apple (Apple Push Notification service, Sign in with Apple, App Store) | Delivers notifications to iPhones; optional sign-in; payments | Global |
 | Google (Firebase Cloud Messaging, Google Play) | Delivers notifications to Android phones; payments | Global |
 | [Email provider, e.g. Resend or Postmark] | Sends sign-in codes to parents | [REGION] |
@@ -114,6 +115,7 @@ in which case the buyer must keep this policy's promises.
 | Task photos | The parent approves or declines the task, and never more than 24 hours |
 | A child's requests for more time | [90 days] after the request |
 | Voice recordings | The parent deletes the recording or the task, or the family is deleted |
+| Purchase and subscription records | As long as the law requires for tax and accounting (up to 7 years). They are held by Apple, Google and RevenueCat and identify a transaction, not a child |
 | Push notification tokens | The phone signs out or is unlinked, or the token stops working |
 | A child's information | The parent removes the child, or the family is deleted |
 | Everything else in the family | The last parent deletes their account, or [13 months] after the subscription ends with no parent signing in. We email the parent 30 days before deleting an inactive family |
