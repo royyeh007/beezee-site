@@ -178,7 +178,7 @@ def simple_pages() -> None:
             out = i18n.translate(out, table, miss)
             # this language's ad, once it has been rendered
             if code != "en" and (OUT / f"beezee-ad-{code}.mp4").exists():
-                out = out.replace('src="beezee-ad.mp4"', f'src="beezee-ad-{code}.mp4"').replace('poster="beezee-ad-poster.jpg"', f'poster="beezee-ad-{code}-poster.jpg"')
+                out = out.replace('src="beezee-ad.mp4?v=2"', f'src="beezee-ad-{code}.mp4?v=2"').replace('poster="beezee-ad-poster.jpg"', f'poster="beezee-ad-{code}-poster.jpg"')
             # point in-page links at this language's pages
             if suffix:
                 out = out.replace('href="index.html', f'href="{href("index", suffix)}').replace('href="support.html"', f'href="{href("support", suffix)}"')
