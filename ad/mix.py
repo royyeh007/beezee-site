@@ -1,4 +1,5 @@
-import numpy as np, soundfile as sf, subprocess
+import numpy as np, soundfile as sf, subprocess, os
+LANG = os.environ.get('LANG_AD', 'en')
 
 sr = 44100
 D = [3.6, 3.8, 4.4, 3.6, 3.6, 4.8, 5.4, 5.2]
@@ -60,33 +61,37 @@ bpm = 112
 beat = 60 / bpm
 chords = [['C4', 'E4', 'G4', 'C5'], ['G3', 'D4', 'G4', 'B4'], ['A3', 'E4', 'A4', 'C5'], ['F3', 'C4', 'F4', 'A4']]
 melody = ['E5', 'G5', 'A5', 'G5', 'D5', 'E5', 'G5', None, 'C5', 'E5', 'G5', 'E5', 'F5', 'E5', 'D5', None]
-music = np.zeros(N + sr)
-bars = int(TOTAL / (4 * beat)) + 1
-strum = [0, 1, 1.5, 2, 3, 3.5]
-cache = {}
-for b in range(bars):
-    ch = chords[b % 4]
-    for s in strum:
-        at = (b * 4 + s) * beat
-        for k, nn in enumerate(ch):
-            key = (nn, s % 1 == 0)
-            if key not in cache:
-                cache[key] = pluck(note(nn), 1.0, 0.16 if s % 1 == 0 else 0.1)
-            put(music, cache[key], at + k * 0.012)
-    for e in range(8):
-        put(music, shaker(0.045 if e % 2 else 0.03), (b * 4 + e * 0.5) * beat)
-    if b >= 1:
-        for q in range(4):
-            m = melody[(b % 4) * 4 + q]
-            if m:
-                put(music, glock(note(m), 0.9), (b * 4 + q) * beat)
-music = music[:N]
-fade = np.ones(N)
-fe = int(1.5 * sr)
-fade[-fe:] = np.linspace(1, 0, fe)
-fade[:int(0.3 * sr)] = np.linspace(0, 1, int(0.3 * sr))
-music *= fade
-music /= np.abs(music).max()
+if os.path.exists('music.npy') and len(np.load('music.npy')) == N:
+    music = np.load('music.npy')
+else:
+    music = np.zeros(N + sr)
+    bars = int(TOTAL / (4 * beat)) + 1
+    strum = [0, 1, 1.5, 2, 3, 3.5]
+    cache = {}
+    for b in range(bars):
+        ch = chords[b % 4]
+        for s in strum:
+            at = (b * 4 + s) * beat
+            for k, nn in enumerate(ch):
+                key = (nn, s % 1 == 0)
+                if key not in cache:
+                    cache[key] = pluck(note(nn), 1.0, 0.16 if s % 1 == 0 else 0.1)
+                put(music, cache[key], at + k * 0.012)
+        for e in range(8):
+            put(music, shaker(0.045 if e % 2 else 0.03), (b * 4 + e * 0.5) * beat)
+        if b >= 1:
+            for q in range(4):
+                m = melody[(b % 4) * 4 + q]
+                if m:
+                    put(music, glock(note(m), 0.9), (b * 4 + q) * beat)
+    music = music[:N]
+    fade = np.ones(N)
+    fe = int(1.5 * sr)
+    fade[-fe:] = np.linspace(1, 0, fe)
+    fade[:int(0.3 * sr)] = np.linspace(0, 1, int(0.3 * sr))
+    music *= fade
+    music /= np.abs(music).max()
+    np.save('music.npy', music)
 
 
 # ---------- sound effects ----------
@@ -166,18 +171,20 @@ put(fx, JINGLE, S[7] + 0.4, 0.35)
 
 # ---------- voice ----------
 voice = np.zeros(N)
-VO = ['v0', 'v1', 'v2', 'v3', 'v4', 'v5', 'w1', 'v6']
+VO = ['vo/v0', 'vo/v1', 'vo/v2', 'vo/v3', 'vo/v4', 'vo/v5', 'vo/w1', 'vo/v6'] if LANG == 'en' else [f'vo_l/{LANG}_{i}' for i in range(8)]
 for i in range(8):
-    v, vsr = sf.read(f'vo/{VO[i]}.wav')
+    if not os.path.exists(f'{VO[i]}.wav'):
+        continue
+    v, vsr = sf.read(f'{VO[i]}.wav')
     n = int(len(v) * sr / vsr)
     v2 = np.interp(np.arange(n) * vsr / sr, np.arange(len(v)), v)
     v2 = v2 / np.abs(v2).max() * 0.8
     put(voice, v2, S[i] + 0.35)
-sf.write('voice_raw.wav', voice, sr)
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'voice_raw.wav', '-af',
+sf.write(f'voice_raw_{LANG}.wav', voice, sr)
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'voice_raw_{LANG}.wav', '-af',
                 'highpass=f=80,acompressor=threshold=0.1:ratio=3:attack=5:release=80:makeup=2,bass=g=2:f=160,treble=g=2.5:f=6000',
-                'voice_fx.wav'], check=True)
-vfx, _ = sf.read('voice_fx.wav')
+                f'voice_fx_{LANG}.wav'], check=True)
+vfx, _ = sf.read(f'voice_fx_{LANG}.wav')
 vfx = vfx[:N]
 
 # duck music under the voice
@@ -187,5 +194,5 @@ env = np.convolve(env, np.ones(k) / k, mode='same')
 duck = 1 - 0.55 * np.clip(env / 0.05, 0, 1)
 mix = vfx + music * 0.32 * duck + fx * 0.55
 mix /= max(1.0, np.abs(mix).max() / 0.95)
-sf.write('audio.wav', mix, sr)
+sf.write('audio.wav' if LANG == 'en' else f'audio_{LANG}.wav', mix, sr)
 print('ok', round(TOTAL, 2))
