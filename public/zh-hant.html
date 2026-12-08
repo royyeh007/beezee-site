@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeeZee：孩子自己賺的螢幕時間</title>
+<meta name="description" content="孩子做完家事，你輕點一下核准，他們的 App 就會解鎖，直到時間用完。沒有廣告，不追蹤。">
+<meta property="og:title" content="BeeZee：孩子自己賺的螢幕時間">
+<meta property="og:description" content="孩子做完家事，你輕點一下核准，他們的 App 就會解鎖，直到時間用完。沒有廣告，不追蹤。">
+<meta property="og:image" content="https://getbeezee.app/og.png">
+<meta name="theme-color" content="#FFC83D">
+<link rel="alternate" hreflang="en" href="https://getbeezee.app/index.html"><link rel="alternate" hreflang="es" href="https://getbeezee.app/es.html"><link rel="alternate" hreflang="fr" href="https://getbeezee.app/fr.html"><link rel="alternate" hreflang="hi" href="https://getbeezee.app/hi.html"><link rel="alternate" hreflang="ja" href="https://getbeezee.app/ja.html"><link rel="alternate" hreflang="ko" href="https://getbeezee.app/ko.html"><link rel="alternate" hreflang="ru" href="https://getbeezee.app/ru.html"><link rel="alternate" hreflang="zh-Hans" href="https://getbeezee.app/zh-hans.html"><link rel="alternate" hreflang="zh-Hant" href="https://getbeezee.app/zh-hant.html"><link rel="alternate" hreflang="x-default" href="https://getbeezee.app/index.html">
+<link rel="icon" href="bee.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>window.BZ_T={"Sound on": "開啟聲音", "Replay": "重播", "{{n}} honey days this week": "本週 {{n}} 個蜂蜜日", "1 honey day this week": "本週 1 個蜂蜜日", "Do your tasks to fill a cell": "完成任務，填滿一格", "A full comb! Something new grew": "蜂巢滿啦！長出了新東西", "World complete! Fly to the {{world}}": "世界完成！飛向{{world}}", "Welcome to the {{world}}!": "歡迎來到{{world}}！", "Week {{n}} of 4": "第 {{n}} 週，共 4 週", "World {{n}}": "世界 {{n}}"};window.BZ_NAMES={"world": {"sakura": "櫻花庭園", "meadow": "草地", "mountains": "高山", "pumpkins": "南瓜田", "mermaid": "美人魚海灣", "balloons": "熱氣球節", "goldenhive": "金色蜂巢", "lanterns": "燈籠河", "forest": "森林", "dreams": "夢鄉雲朵", "bugs": "蟲蟲花園", "terraces": "梯田", "orchard": "果園", "snowglobe": "雪花球", "train": "蒸汽火車", "bayou": "沼澤河灣", "bamboo": "竹林", "robots": "機器人工坊", "penguins": "企鵝海岸", "deepsea": "深海", "tundra": "冰雪凍原", "seaside": "海邊", "music": "音樂王國", "kelp": "海藻森林", "fairy": "小仙子花園", "mushrooms": "蘑菇村", "pond": "池塘", "bakery": "麵包街", "outback": "澳洲荒野", "island": "海龜島"}, "stage": {"pumpkins.moon": "豐收的月亮", "orchard.autumn": "金色秋天", "bugs.dewdrop": "清晨的露珠", "kelp.family": "海獺一家", "bamboo.pavilion": "燈籠涼亭", "meadow.rainbow": "彩虹", "deepsea.anglerfish": "鮟鱇魚的小燈", "penguins.sunnyday": "陽光溜滑梯", "fairy.wings": "小小翅膀", "train.rainbow": "彩虹鐵道", "tundra.owl": "雪鴞", "goldenhive.finale": "盛大的結局", "music.xylophone": "彩虹木琴", "balloons.nightglow": "黃昏的光芒", "seaside.lighthouse": "燈塔", "forest.treehouse": "樹屋", "pond.lilypads": "睡蓮葉", "meadow.lavender": "薰衣草", "meadow.clover": "三葉草", "snowglobe.glitter": "閃亮的夜晚", "outback.sunset": "大岩石的夕陽", "bakery.pretzel": "金黃蝴蝶餅", "dreams.stars": "掛著的星星", "mushrooms.moonlit": "月光下的村莊", "lanterns.lights": "漂浮的燈火", "robots.rocket": "火箭組合包", "bayou.jamboree": "月光同樂會", "sakura.lanterns": "傍晚的燈籠", "mountains.summit": "山頂", "mermaid.throne": "貝殼寶座", "terraces.harvest": "戴草帽收割", "pond.jetty": "小碼頭", "meadow.royal": "皇家蜂巢", "island.lagoon": "夕陽海灣"}};</script><script src="site.js" defer></script>
+</head>
+<body class="home">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-bed" viewBox="0 0 512 512"><path d="M432,230.7a79.44,79.44,0,0,0-32-6.7H112a79.51,79.51,0,0,0-32,6.69h0A80.09,80.09,0,0,0,32,304V416a16,16,0,0,0,32,0v-8a8.1,8.1,0,0,1,8-8H440a8.1,8.1,0,0,1,8,8v8a16,16,0,0,0,32,0V304A80.09,80.09,0,0,0,432,230.7Z"/><path d="M376,80H136a56,56,0,0,0-56,56v72a4,4,0,0,0,5.11,3.84A95.5,95.5,0,0,1,112,208h4.23a4,4,0,0,0,4-3.55A32,32,0,0,1,152,176h56a32,32,0,0,1,31.8,28.45,4,4,0,0,0,4,3.55h24.46a4,4,0,0,0,4-3.55A32,32,0,0,1,304,176h56a32,32,0,0,1,31.8,28.45,4,4,0,0,0,4,3.55H400a95.51,95.51,0,0,1,26.89,3.85A4,4,0,0,0,432,208V136A56,56,0,0,0,376,80Z"/></symbol><symbol id="i-book" viewBox="0 0 512 512"><path d="M202.24,74C166.11,56.75,115.61,48.3,48,48h0a31.36,31.36,0,0,0-17.92,5.33A32,32,0,0,0,16,79.9V366c0,19.34,13.76,33.93,32,33.93,71.07,0,142.36,6.64,185.06,47a4.11,4.11,0,0,0,6.94-3V106.82a15.89,15.89,0,0,0-5.46-12A143,143,0,0,0,202.24,74Z"/><path d="M481.92,53.3A31.33,31.33,0,0,0,464,48h0c-67.61.3-118.11,8.71-154.24,26a143.31,143.31,0,0,0-32.31,20.78,15.93,15.93,0,0,0-5.45,12V443.91a3.93,3.93,0,0,0,6.68,2.81c25.67-25.5,70.72-46.82,185.36-46.81a32,32,0,0,0,32-32v-288A32,32,0,0,0,481.92,53.3Z"/></symbol><symbol id="i-brush" viewBox="0 0 512 512"><path d="M233.15,360.11a15.7,15.7,0,0,1-4.92-.77,16,16,0,0,1-10.92-13c-2.15-15-19.95-32.46-36.62-35.85A16,16,0,0,1,172,284.16L383.09,49.06c.19-.22.39-.43.59-.63a56.57,56.57,0,0,1,79.89,0h0a56.51,56.51,0,0,1,.11,79.78l-219,227A16,16,0,0,1,233.15,360.11Z"/><path d="M119.89,480.11c-32.14,0-65.45-16.89-84.85-43a16,16,0,0,1,12.85-25.54c5.34,0,20-4.87,20-20.57,0-39.07,31.4-70.86,70-70.86s70,31.79,70,70.86C207.89,440.12,168.41,480.11,119.89,480.11Z"/></symbol><symbol id="i-camera" viewBox="0 0 512 512"><circle cx="256" cy="272" r="64"/><path d="M432,144H373c-3,0-6.72-1.94-9.62-5L337.44,98.06a15.52,15.52,0,0,0-1.37-1.85C327.11,85.76,315,80,302,80H210c-13,0-25.11,5.76-34.07,16.21a15.52,15.52,0,0,0-1.37,1.85l-25.94,41c-2.22,2.42-5.34,5-8.62,5v-8a16,16,0,0,0-16-16H100a16,16,0,0,0-16,16v8H80a48.05,48.05,0,0,0-48,48V384a48.05,48.05,0,0,0,48,48H432a48.05,48.05,0,0,0,48-48V192A48.05,48.05,0,0,0,432,144ZM256,368a96,96,0,1,1,96-96A96.11,96.11,0,0,1,256,368Z"/></symbol><symbol id="i-checkmark" viewBox="0 0 512 512"><polyline points="416 128 192 384 96 288" style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:44px"/></symbol><symbol id="i-flame" viewBox="0 0 512 512"><path d="M394.23,197.56a300.43,300.43,0,0,0-53.37-90C301.2,61.65,249.05,32,208,32a16,16,0,0,0-15.48,20c13.87,53-14.88,97.07-45.31,143.72C122,234.36,96,274.27,96,320c0,88.22,71.78,160,160,160s160-71.78,160-160C416,276.7,408.68,235.51,394.23,197.56ZM288.33,418.69C278,429.69,265.05,432,256,432s-22-2.31-32.33-13.31S208,390.24,208,368c0-25.14,8.82-44.28,17.34-62.78,4.95-10.74,10-21.67,13-33.37a8,8,0,0,1,12.49-4.51A126.48,126.48,0,0,1,275,292c18.17,24,29,52.42,29,76C304,390.24,298.58,407.77,288.33,418.69Z"/></symbol><symbol id="i-gift" viewBox="0 0 512 512"><path d="M200,144h40V104a40,40,0,1,0-40,40Z" style="fill:none"/><path d="M352,104a40,40,0,0,0-80,0v40h40A40,40,0,0,0,352,104Z" style="fill:none"/><path d="M80,416a64,64,0,0,0,64,64h92a4,4,0,0,0,4-4V292a4,4,0,0,0-4-4H88a8,8,0,0,0-8,8Z"/><path d="M240,252V144h32V252a4,4,0,0,0,4,4H416a47.93,47.93,0,0,0,16-2.75h0A48.09,48.09,0,0,0,464,208V192a48,48,0,0,0-48-48H375.46a2,2,0,0,1-1.7-3A72,72,0,0,0,256,58.82,72,72,0,0,0,138.24,141a2,2,0,0,1-1.7,3H96a48,48,0,0,0-48,48v16a48.09,48.09,0,0,0,32,45.25h0A47.93,47.93,0,0,0,96,256H236A4,4,0,0,0,240,252Zm32-148a40,40,0,1,1,40,40H272ZM197.14,64.1A40,40,0,0,1,240,104v40H200a40,40,0,0,1-2.86-79.89Z"/><path d="M276,480h92a64,64,0,0,0,64-64V296a8,8,0,0,0-8-8H276a4,4,0,0,0-4,4V476A4,4,0,0,0,276,480Z"/></symbol><symbol id="i-lock-closed" viewBox="0 0 512 512"><path d="M368,192H352V112a96,96,0,1,0-192,0v80H144a64.07,64.07,0,0,0-64,64V432a64.07,64.07,0,0,0,64,64H368a64.07,64.07,0,0,0,64-64V256A64.07,64.07,0,0,0,368,192Zm-48,0H192V112a64,64,0,1,1,128,0Z"/></symbol><symbol id="i-mic" viewBox="0 0 512 512"><line x1="192" y1="448" x2="320" y2="448" style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:44px"/><path d="M384,208v32c0,70.4-57.6,128-128,128h0c-70.4,0-128-57.6-128-128V208" style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:44px"/><line x1="256" y1="368" x2="256" y2="448" style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:44px"/><path d="M256,320a78.83,78.83,0,0,1-56.55-24.1A80.89,80.89,0,0,1,176,239V128a79.69,79.69,0,0,1,80-80c44.86,0,80,35.14,80,80V239C336,283.66,300.11,320,256,320Z"/></symbol><symbol id="i-moon" viewBox="0 0 512 512"><path d="M264,480A232,232,0,0,1,32,248C32,154,86,69.72,169.61,33.33a16,16,0,0,1,21.06,21.06C181.07,76.43,176,104.66,176,136c0,110.28,89.72,200,200,200,31.34,0,59.57-5.07,81.61-14.67a16,16,0,0,1,21.06,21.06C442.28,426,358,480,264,480Z"/></symbol><symbol id="i-notifications" viewBox="0 0 512 512"><path d="M440.08,341.31c-1.66-2-3.29-4-4.89-5.93-22-26.61-35.31-42.67-35.31-118,0-39-9.33-71-27.72-95-13.56-17.73-31.89-31.18-56.05-41.12a3,3,0,0,1-.82-.67C306.6,51.49,282.82,32,256,32s-50.59,19.49-59.28,48.56a3.13,3.13,0,0,1-.81.65c-56.38,23.21-83.78,67.74-83.78,136.14,0,75.36-13.29,91.42-35.31,118-1.6,1.93-3.23,3.89-4.89,5.93a35.16,35.16,0,0,0-4.65,37.62c6.17,13,19.32,21.07,34.33,21.07H410.5c14.94,0,28-8.06,34.19-21A35.17,35.17,0,0,0,440.08,341.31Z"/><path d="M256,480a80.06,80.06,0,0,0,70.44-42.13,4,4,0,0,0-3.54-5.87H189.12a4,4,0,0,0-3.55,5.87A80.06,80.06,0,0,0,256,480Z"/></symbol><symbol id="i-paw" viewBox="0 0 512 512"><path d="M490.39,182.75c-5.55-13.19-14.77-22.7-26.67-27.49l-.16-.06a46.46,46.46,0,0,0-17-3.2h-.64c-27.24.41-55.05,23.56-69.19,57.61-10.37,24.9-11.56,51.68-3.18,71.64,5.54,13.2,14.78,22.71,26.73,27.5l.13.05a46.53,46.53,0,0,0,17,3.2c27.5,0,55.6-23.15,70-57.65C497.65,229.48,498.78,202.72,490.39,182.75Z"/><path d="M381.55,329.61c-15.71-9.44-30.56-18.37-40.26-34.41C314.53,250.8,298.37,224,256,224s-58.57,26.8-85.39,71.2c-9.72,16.06-24.6,25-40.36,34.48-18.07,10.86-36.74,22.08-44.8,44.16a66.93,66.93,0,0,0-4.65,25c0,35.95,28,65.2,62.4,65.2,17.75,0,36.64-6.15,56.63-12.66,19.22-6.26,39.09-12.73,56.27-12.73s37,6.47,56.15,12.73C332.2,457.85,351,464,368.8,464c34.35,0,62.3-29.25,62.3-65.2a67,67,0,0,0-4.75-25C418.29,351.7,399.61,340.47,381.55,329.61Z"/><path d="M150,188.85c11.9,14.93,27,23.15,42.52,23.15a42.88,42.88,0,0,0,6.33-.47c32.37-4.76,52.54-44.26,45.92-90C242,102.3,234.6,84.39,224,71.11,212.12,56.21,197,48,181.49,48a42.88,42.88,0,0,0-6.33.47c-32.37,4.76-52.54,44.26-45.92,90C132,157.67,139.4,175.56,150,188.85Z"/><path d="M313.16,211.53a42.88,42.88,0,0,0,6.33.47c15.53,0,30.62-8.22,42.52-23.15,10.59-13.29,17.95-31.18,20.75-50.4h0c6.62-45.72-13.55-85.22-45.92-90a42.88,42.88,0,0,0-6.33-.47C315,48,299.88,56.21,288,71.11c-10.6,13.28-18,31.19-20.76,50.44C260.62,167.27,280.79,206.77,313.16,211.53Z"/><path d="M111.59,308.8l.14-.05c11.93-4.79,21.16-14.29,26.69-27.48,8.38-20,7.2-46.75-3.15-71.65C120.94,175.16,92.85,152,65.38,152a46.4,46.4,0,0,0-17,3.2l-.14.05C36.34,160,27.11,169.54,21.58,182.73c-8.38,20-7.2,46.75,3.15,71.65C39.06,288.84,67.15,312,94.62,312A46.4,46.4,0,0,0,111.59,308.8Z"/></symbol><symbol id="i-play" viewBox="0 0 512 512"><path d="M133,440a35.37,35.37,0,0,1-17.5-4.67c-12-6.8-19.46-20-19.46-34.33V111c0-14.37,7.46-27.53,19.46-34.33a35.13,35.13,0,0,1,35.77.45L399.12,225.48a36,36,0,0,1,0,61L151.23,434.88A35.5,35.5,0,0,1,133,440Z"/></symbol><symbol id="i-restaurant" viewBox="0 0 512 512"><path d="M357.57,223.94a79.48,79.48,0,0,0,56.58-23.44l77-76.95c6.09-6.09,6.65-16,.85-22.39a16,16,0,0,0-23.17-.56L400.2,169.18a12.29,12.29,0,0,1-17.37,0c-4.79-4.78-4.53-12.86.25-17.64l68.33-68.33a16,16,0,0,0-.56-23.16A15.62,15.62,0,0,0,440.27,56a16.71,16.71,0,0,0-11.81,4.9l-68.27,68.26a12.29,12.29,0,0,1-17.37,0c-4.78-4.78-4.53-12.86.25-17.64L411.4,43.21a16,16,0,0,0-.56-23.16A15.62,15.62,0,0,0,400.26,16a16.73,16.73,0,0,0-11.81,4.9L311.5,97.85a79.49,79.49,0,0,0-23.44,56.59v8.23A16,16,0,0,1,283.37,174l-35.61,35.62a4,4,0,0,1-5.66,0L68.82,36.33a16,16,0,0,0-22.58-.06C31.09,51.28,23,72.47,23,97.54c-.1,41.4,21.66,89,56.79,124.08l85.45,85.45A64.79,64.79,0,0,0,211,326a64,64,0,0,0,16.21-2.08,16.24,16.24,0,0,1,4.07-.53,15.93,15.93,0,0,1,10.83,4.25l11.39,10.52a16.12,16.12,0,0,1,4.6,11.23v5.54a47.73,47.73,0,0,0,13.77,33.65l90.05,91.57.09.1a53.29,53.29,0,0,0,75.36-75.37L302.39,269.9a4,4,0,0,1,0-5.66L338,228.63a16,16,0,0,1,11.32-4.69Z"/><path d="M211,358a97.32,97.32,0,0,1-68.36-28.25l-13.86-13.86a8,8,0,0,0-11.3,0l-85,84.56c-15.15,15.15-20.56,37.45-13.06,59.29a30.63,30.63,0,0,0,1.49,3.6C31,484,50.58,496,72,496a55.68,55.68,0,0,0,39.64-16.44L225,365.66a4.69,4.69,0,0,0,1.32-3.72l0-.26a4.63,4.63,0,0,0-5.15-4.27A97.09,97.09,0,0,1,211,358Z"/></symbol><symbol id="i-shield-checkmark" viewBox="0 0 512 512"><path d="M479.07,111.36a16,16,0,0,0-13.15-14.74c-86.5-15.52-122.61-26.74-203.33-63.2a16,16,0,0,0-13.18,0C168.69,69.88,132.58,81.1,46.08,96.62a16,16,0,0,0-13.15,14.74c-3.85,61.11,4.36,118.05,24.43,169.24A349.47,349.47,0,0,0,129,393.11c53.47,56.73,110.24,81.37,121.07,85.73a16,16,0,0,0,12,0c10.83-4.36,67.6-29,121.07-85.73A349.47,349.47,0,0,0,454.64,280.6C474.71,229.41,482.92,172.47,479.07,111.36Zm-131,75.11-110.8,128A16,16,0,0,1,225.86,320h-.66a16,16,0,0,1-11.2-4.57l-49.2-48.2a16,16,0,1,1,22.4-22.86l37,36.29L323.9,165.53a16,16,0,0,1,24.2,20.94Z"/></symbol><symbol id="i-shirt" viewBox="0 0 512 512"><path d="M256,96c33.08,0,60.71-25.78,64-58,.3-3-3-6-6-6h0a13,13,0,0,0-4.74.9c-.2.08-21.1,8.1-53.26,8.1s-53.1-8-53.26-8.1a16.21,16.21,0,0,0-5.3-.9h-.06A5.69,5.69,0,0,0,192,38C195.35,70.16,223,96,256,96Z"/><path d="M485.29,89.9,356,44.64a4,4,0,0,0-5.27,3.16,96,96,0,0,1-189.38,0A4,4,0,0,0,156,44.64L26.71,89.9A16,16,0,0,0,16.28,108l16.63,88A16,16,0,0,0,46.83,208.9l48.88,5.52a8,8,0,0,1,7.1,8.19l-7.33,240.9a16,16,0,0,0,9.1,14.94A17.49,17.49,0,0,0,112,480H400a17.49,17.49,0,0,0,7.42-1.55,16,16,0,0,0,9.1-14.94l-7.33-240.9a8,8,0,0,1,7.1-8.19l48.88-5.52A16,16,0,0,0,479.09,196l16.63-88A16,16,0,0,0,485.29,89.9Z"/></symbol><symbol id="i-sparkles" viewBox="0 0 512 512"><path d="M208,512a24.84,24.84,0,0,1-23.34-16l-39.84-103.6a16.06,16.06,0,0,0-9.19-9.19L32,343.34a25,25,0,0,1,0-46.68l103.6-39.84a16.06,16.06,0,0,0,9.19-9.19L184.66,144a25,25,0,0,1,46.68,0l39.84,103.6a16.06,16.06,0,0,0,9.19,9.19l103,39.63A25.49,25.49,0,0,1,400,320.52a24.82,24.82,0,0,1-16,22.82l-103.6,39.84a16.06,16.06,0,0,0-9.19,9.19L231.34,496A24.84,24.84,0,0,1,208,512Zm66.85-254.84h0Z"/><path d="M88,176a14.67,14.67,0,0,1-13.69-9.4L57.45,122.76a7.28,7.28,0,0,0-4.21-4.21L9.4,101.69a14.67,14.67,0,0,1,0-27.38L53.24,57.45a7.31,7.31,0,0,0,4.21-4.21L74.16,9.79A15,15,0,0,1,86.23.11,14.67,14.67,0,0,1,101.69,9.4l16.86,43.84a7.31,7.31,0,0,0,4.21,4.21L166.6,74.31a14.67,14.67,0,0,1,0,27.38l-43.84,16.86a7.28,7.28,0,0,0-4.21,4.21L101.69,166.6A14.67,14.67,0,0,1,88,176Z"/><path d="M400,256a16,16,0,0,1-14.93-10.26l-22.84-59.37a8,8,0,0,0-4.6-4.6l-59.37-22.84a16,16,0,0,1,0-29.86l59.37-22.84a8,8,0,0,0,4.6-4.6L384.9,42.68a16.45,16.45,0,0,1,13.17-10.57,16,16,0,0,1,16.86,10.15l22.84,59.37a8,8,0,0,0,4.6,4.6l59.37,22.84a16,16,0,0,1,0,29.86l-59.37,22.84a8,8,0,0,0-4.6,4.6l-22.84,59.37A16,16,0,0,1,400,256Z"/></symbol><symbol id="i-volume-high" viewBox="0 0 512 512"><path d="M232,416a23.88,23.88,0,0,1-14.2-4.68,8.27,8.27,0,0,1-.66-.51L125.76,336H56a24,24,0,0,1-24-24V200a24,24,0,0,1,24-24h69.75l91.37-74.81a8.27,8.27,0,0,1,.66-.51A24,24,0,0,1,256,120V392a24,24,0,0,1-24,24ZM125.82,336Zm-.27-159.86Z"/><path d="M320,336a16,16,0,0,1-14.29-23.19c9.49-18.87,14.3-38,14.3-56.81,0-19.38-4.66-37.94-14.25-56.73a16,16,0,0,1,28.5-14.54C346.19,208.12,352,231.44,352,256c0,23.86-6,47.81-17.7,71.19A16,16,0,0,1,320,336Z"/><path d="M368,384a16,16,0,0,1-13.86-24C373.05,327.09,384,299.51,384,256c0-44.17-10.93-71.56-29.82-103.94a16,16,0,0,1,27.64-16.12C402.92,172.11,416,204.81,416,256c0,50.43-13.06,83.29-34.13,120A16,16,0,0,1,368,384Z"/><path d="M416,432a16,16,0,0,1-13.39-24.74C429.85,365.47,448,323.76,448,256c0-66.5-18.18-108.62-45.49-151.39a16,16,0,1,1,27-17.22C459.81,134.89,480,181.74,480,256c0,64.75-14.66,113.63-50.6,168.74A16,16,0,0,1,416,432Z"/></symbol><symbol id="i-checkmark-done" viewBox="0 0 512 512"><polyline points="464 128 240 384 144 288" style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/><line x1="144" y1="384" x2="48" y2="288" style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/><line x1="368" y1="128" x2="232" y2="284" style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/></symbol><symbol id="i-leaf" viewBox="0 0 512 512"><path d="M161.35,242a16,16,0,0,1,22.62-.68c73.63,69.36,147.51,111.56,234.45,133.07,11.73-32,12.77-67.22,2.64-101.58-13.44-45.59-44.74-85.31-90.49-114.86-40.84-26.38-81.66-33.25-121.15-39.89-49.82-8.38-96.88-16.3-141.79-63.85-5-5.26-11.81-7.37-18.32-5.66-7.44,2-12.43,7.88-14.82,17.6-5.6,22.75-2,86.51,13.75,153.82,25.29,108.14,65.65,162.86,95.06,189.73,38,34.69,87.62,53.9,136.93,53.9A186,186,0,0,0,308,461.56c41.71-6.32,76.43-27.27,96-57.75-89.49-23.28-165.94-67.55-242-139.16A16,16,0,0,1,161.35,242Z"/><path d="M467.43,384.19c-16.83-2.59-33.13-5.84-49-9.77a157.71,157.71,0,0,1-12.13,25.68c-.73,1.25-1.5,2.49-2.29,3.71a584.21,584.21,0,0,0,58.56,12,16,16,0,1,0,4.87-31.62Z"/></symbol><symbol id="i-eye-off" viewBox="0 0 512 512"><path d="M432,448a15.92,15.92,0,0,1-11.31-4.69l-352-352A16,16,0,0,1,91.31,68.69l352,352A16,16,0,0,1,432,448Z"/><path d="M248,315.85l-51.79-51.79a2,2,0,0,0-3.39,1.69,64.11,64.11,0,0,0,53.49,53.49A2,2,0,0,0,248,315.85Z"/><path d="M264,196.15,315.87,248a2,2,0,0,0,3.4-1.69,64.13,64.13,0,0,0-53.55-53.55A2,2,0,0,0,264,196.15Z"/><path d="M491,273.36a32.2,32.2,0,0,0-.1-34.76c-26.46-40.92-60.79-75.68-99.27-100.53C349,110.55,302,96,255.68,96a226.54,226.54,0,0,0-71.82,11.79,4,4,0,0,0-1.56,6.63l47.24,47.24a4,4,0,0,0,3.82,1.05,96,96,0,0,1,116,116,4,4,0,0,0,1.05,3.81l67.95,68a4,4,0,0,0,5.4.24A343.81,343.81,0,0,0,491,273.36Z"/><path d="M256,352a96,96,0,0,1-93.3-118.63,4,4,0,0,0-1.05-3.81L94.81,162.69a4,4,0,0,0-5.41-.23c-24.39,20.81-47,46.13-67.67,75.72a31.92,31.92,0,0,0-.64,35.54c26.41,41.33,60.39,76.14,98.28,100.65C162.06,402,207.92,416,255.68,416a238.22,238.22,0,0,0,72.64-11.55,4,4,0,0,0,1.61-6.64l-47.47-47.46a4,4,0,0,0-3.81-1.05A96,96,0,0,1,256,352Z"/></symbol><symbol id="i-people" viewBox="0 0 512 512"><path d="M336,256c-20.56,0-40.44-9.18-56-25.84-15.13-16.25-24.37-37.92-26-61-1.74-24.62,5.77-47.26,21.14-63.76S312,80,336,80c23.83,0,45.38,9.06,60.7,25.52,15.47,16.62,23,39.22,21.26,63.63h0c-1.67,23.11-10.9,44.77-26,61C376.44,246.82,356.57,256,336,256Zm66-88h0Z"/><path d="M467.83,432H204.18a27.71,27.71,0,0,1-22-10.67,30.22,30.22,0,0,1-5.26-25.79c8.42-33.81,29.28-61.85,60.32-81.08C264.79,297.4,299.86,288,336,288c36.85,0,71,9,98.71,26.05,31.11,19.13,52,47.33,60.38,81.55a30.27,30.27,0,0,1-5.32,25.78A27.68,27.68,0,0,1,467.83,432Z"/><path d="M147,260c-35.19,0-66.13-32.72-69-72.93C76.58,166.47,83,147.42,96,133.45,108.86,119.62,127,112,147,112s38,7.66,50.93,21.57c13.1,14.08,19.5,33.09,18,53.52C213.06,227.29,182.13,260,147,260Z"/><path d="M212.66,291.45c-17.59-8.6-40.42-12.9-65.65-12.9-29.46,0-58.07,7.68-80.57,21.62C40.93,316,23.77,339.05,16.84,366.88a27.39,27.39,0,0,0,4.79,23.36A25.32,25.32,0,0,0,41.72,400h111a8,8,0,0,0,7.87-6.57c.11-.63.25-1.26.41-1.88,8.48-34.06,28.35-62.84,57.71-83.82a8,8,0,0,0-.63-13.39C216.51,293.42,214.71,292.45,212.66,291.45Z"/></symbol><symbol id="i-language" viewBox="0 0 512 512"><path d="M478.33,433.6l-90-218a22,22,0,0,0-40.67,0l-90,218a22,22,0,1,0,40.67,16.79L316.66,406H419.33l18.33,44.39A22,22,0,0,0,458,464a22,22,0,0,0,20.32-30.4ZM334.83,362,368,281.65,401.17,362Z"/><path d="M267.84,342.92a22,22,0,0,0-4.89-30.7c-.2-.15-15-11.13-36.49-34.73,39.65-53.68,62.11-114.75,71.27-143.49H330a22,22,0,0,0,0-44H214V70a22,22,0,0,0-44,0V90H54a22,22,0,0,0,0,44H251.25c-9.52,26.95-27.05,69.5-53.79,108.36-31.41-41.68-43.08-68.65-43.17-68.87a22,22,0,0,0-40.58,17c.58,1.38,14.55,34.23,52.86,83.93.92,1.19,1.83,2.35,2.74,3.51-39.24,44.35-77.74,71.86-93.85,80.74a22,22,0,1,0,21.07,38.63c2.16-1.18,48.6-26.89,101.63-85.59,22.52,24.08,38,35.44,38.93,36.1a22,22,0,0,0,30.75-4.9Z"/></symbol><symbol id="i-globe" viewBox="0 0 512 512"><path d="M256,48C141.13,48,48,141.13,48,256s93.13,208,208,208,208-93.13,208-208S370.87,48,256,48Z" style="fill:none;stroke:currentColor;stroke-miterlimit:10;stroke-width:32px"/><path d="M256,48c-58.07,0-112.67,93.13-112.67,208S197.93,464,256,464s112.67-93.13,112.67-208S314.07,48,256,48Z" style="fill:none;stroke:currentColor;stroke-miterlimit:10;stroke-width:32px"/><path d="M117.33,117.33c38.24,27.15,86.38,43.34,138.67,43.34s100.43-16.19,138.67-43.34" style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/><path d="M394.67,394.67c-38.24-27.15-86.38-43.34-138.67-43.34s-100.43,16.19-138.67,43.34" style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/><line x1="256" y1="48" x2="256" y2="464" style="fill:none;stroke:currentColor;stroke-miterlimit:10;stroke-width:32px"/><line x1="464" y1="256" x2="48" y2="256" style="fill:none;stroke:currentColor;stroke-miterlimit:10;stroke-width:32px"/></symbol><symbol id="comb" viewBox="0 0 120 72"><polygon points="84.0,14.0 79.0,22.7 69.0,22.7 64.0,14.0 69.0,5.3 79.0,5.3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><polygon points="101.0,24.0 96.0,32.7 86.0,32.7 81.0,24.0 86.0,15.3 96.0,15.3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><polygon points="118.0,14.0 113.0,22.7 103.0,22.7 98.0,14.0 103.0,5.3 113.0,5.3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><polygon points="101.0,44.0 96.0,52.7 86.0,52.7 81.0,44.0 86.0,35.3 96.0,35.3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><polygon points="118.0,34.0 113.0,42.7 103.0,42.7 98.0,34.0 103.0,25.3 113.0,25.3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><polygon points="118.0,54.0 113.0,62.7 103.0,62.7 98.0,54.0 103.0,45.3 113.0,45.3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol></svg>
+
+<header class="top">
+  <a class="brand" href="zh-hant.html"><span class="zee logo"><img class="w" src="bee-wings.svg" alt=""><img src="bee-body.svg" alt=""></span>BeeZee</a>
+  <nav><a href="zh-hant.html#how">怎麼運作</a><a href="zh-hant.html#pricing">價格</a><a href="support-zh-hant.html">說明</a><details class="lang"><summary aria-label="語言"><svg><use href="#i-globe"/></svg><span>繁體中文</span></summary><div class="lang-menu"><a href="zh-hant.html" hreflang="en" lang="en" data-lang="en">English</a><a href="es.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="fr.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="hi.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="ja.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="ko.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="ru.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="zh-hans.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="zh-hant.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant" aria-current="true">繁體中文</a></div></details></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker"><span class="dot"></span> 給家庭用的螢幕時間 App</p>
+    <h1>先做家事，<br>螢幕時間 <span class="scribble">再來<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 40 4, 80 4, 110 11 S 170 17, 197 6"/></svg></span>.</h1>
+    <p class="lead">孩子做家事就能賺到螢幕時間。你輕點一下核准，賺到的分鐘就會解鎖你選的 App，時間歸零時，Apple 內建的「螢幕使用時間」會再把它們鎖上。每個好日子，也會讓他們的小世界長大一點。</p>
+    <div class="cta-row">
+      <span class="store soon"><span><small>即將登陸</small>App Store</span></span>
+      <a class="ghost" href="#how">看看怎麼運作</a>
+    </div>
+    <div class="privacy-badge">
+      <svg class="pb-shield"><use href="#i-shield-checkmark"/></svg>
+      <div>
+        <b>為孩子設計，隱私是真的。</b>
+        <span>沒有廣告、不追蹤、不取得位置。BeeZee 從不讀取訊息、照片或瀏覽紀錄。</span>
+      </div>
+    </div>
+    <ul class="ticks">
+      <li><svg><use href="#i-checkmark"/></svg>真正的 Apple 螢幕使用時間鎖定</li>
+      <li><svg><use href="#i-checkmark"/></svg>128 個世界慢慢長大</li>
+      <li><svg><use href="#i-checkmark"/></svg>免費試用 7 天</li>
+    </ul>
+  </div>
+
+  <div class="hero-stage">
+    <svg class="flight" viewBox="0 0 420 520" aria-hidden="true"><path d="M30 470 C 10 330, 170 360, 150 240 S 300 90, 390 40"/></svg>
+    <div class="hero-video">
+      <video id="ad" src="beezee-ad.mp4" poster="beezee-ad-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="BeeZee 影片廣告"><track kind="captions" src="beezee-ad.vtt" srclang="en" label="English"></video>
+      <button type="button" class="sound" id="ad-sound"><svg><use href="#i-volume-high"/></svg><span>開啟聲音</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="drip" aria-hidden="true"></div>
+
+<section class="diff" id="why">
+  <h2 class="center">不只是會說「不行」的 App</h2>
+  <p class="sub center">大多數螢幕時間 App 只會封鎖、追蹤或碎念。BeeZee 讓孩子自己去賺。</p>
+  <div class="diff-grid">
+    <div class="d-card"><span class="pic honey"><svg><use href="#i-checkmark-done"/></svg></span><h3>靠賺的，不靠吵的</h3><p>家事和功課變成分鐘。孩子清楚知道怎麼賺到更多時間，你也不用再當壞人。</p></div>
+    <div class="d-card"><span class="pic night"><svg><use href="#i-lock-closed"/></svg></span><h3>真的鎖得住的鎖</h3><p>建立在 Apple 的「螢幕使用時間」之上，不只是提醒。BeeZee 關閉、手機重新開機或沒有網路時，鎖定依然有效。</p></div>
+    <div class="d-card"><span class="pic good"><svg><use href="#i-leaf"/></svg></span><h3>會長大的世界</h3><p>每個好日子都會填滿一格蜂蜜，讓世界長大一點。總共有 128 個世界，漏掉一天也不會扣掉任何東西。</p></div>
+    <div class="d-card"><span class="pic sky"><svg><use href="#i-eye-off"/></svg></span><h3>不窺探</h3><p>不看位置、訊息、照片或瀏覽紀錄。只鎖你選的 App，其他一切照常使用。</p></div>
+    <div class="d-card"><span class="pic grape"><svg><use href="#i-mic"/></svg></span><h3>小小孩也能用</h3><p>為還不識字的孩子準備了圖片任務和你親口錄的聲音。手足可以共用一台 iPad。</p></div>
+    <div class="d-card"><span class="pic coral"><svg><use href="#i-people"/></svg></span><h3>一個價格，所有孩子</h3><p>全部功能，全家共用，每月 $4.99。不按孩子收費、沒有廣告，App 內也沒有額外推銷。</p></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <h2 class="center">BeeZee 怎麼運作</h2>
+  <p class="sub center">三個步驟，而你只需要做一步。</p>
+  <ol class="story">
+    <li>
+      <div class="mini-phone">
+        <div class="task big"><span class="pic coral"><svg><use href="#i-restaurant"/></svg></span><span class="tt">收拾餐桌<small>+10 min</small></span></div>
+        <span class="btn green full"><svg><use href="#i-checkmark"/></svg>我做到了！</span>
+        <span class="tap" aria-hidden="true"></span>
+      </div>
+      <span class="num">1</span>
+      <h3>孩子完成任務</h3>
+      <p>家事、功課、練習。做完後，孩子點一下「我做到了」。小小孩有圖片，還有把任務唸出來的聲音。</p>
+    </li>
+    <li>
+      <div class="mini-phone parent">
+        <div class="ask">
+          <span class="avatar coral">M</span>
+          <div><b>Mia</b> 收拾了餐桌<br><small>剛剛 · +10 分鐘</small></div>
+        </div>
+        <div class="two"><span class="btn green"><svg><use href="#i-checkmark"/></svg>核准</span><span class="btn plain">退回</span></div>
+      </div>
+      <span class="num">2</span>
+      <h3>你輕點一下就核准</h3>
+      <p>請求會跳到你的手機上，在公司也收得到。你可以核准，也可以附上留言退回，還可以要求拍照。</p>
+    </li>
+    <li>
+      <div class="mini-phone">
+        <div class="ticket small">
+          <div class="ticket-top">
+            <div class="zee xs"><img class="w" src="bee-wings.svg" alt=""><img src="bee-body.svg" alt=""></div>
+            <div><div class="t-label">剩下的時間</div><div class="t-value">14:52</div></div>
+          </div>
+        </div>
+        <div class="apps"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+      </div>
+      <span class="num">3</span>
+      <h3>分鐘解鎖 App</h3>
+      <p>孩子想什麼時候玩都可以，也能暫停，把剩下的存著。歸零時，你選的 App 會再次鎖上。</p>
+    </li>
+  </ol>
+</section>
+
+<section class="lockdemo">
+  <div class="ld-copy">
+    <h2>時間到了，Zee 去睡覺。</h2>
+    <p>BeeZee 使用 Apple 內建的「螢幕使用時間」系統，所以鎖定是真的。BeeZee 關閉、手機重新開機或沒有網路時，鎖定依然有效。</p>
+    <p>只鎖你選的 App。電話、訊息、地圖和學校用的 App 照常可用。</p>
+    <div class="switch" role="group" aria-label="切換票卡：醒著或睡著">
+      <button type="button" class="on" data-state="awake">App 可用</button>
+      <button type="button" data-state="asleep">App 已鎖定</button>
+    </div>
+  </div>
+  <div class="ld-art" aria-hidden="true">
+    <div class="ticket wide" id="demo-ticket">
+      <svg class="comb"><use href="#comb"/></svg>
+      <div class="ticket-top">
+        <div class="zee md">
+          <img class="w awake-only" src="bee-wings.svg" alt=""><img class="awake-only" src="bee-body.svg" alt="">
+          <img class="asleep-only" src="bee-sleepy.svg" alt="">
+          <span class="zzz asleep-only">z<i>z</i><b>z</b></span>
+        </div>
+        <div>
+          <div class="t-label"><span class="awake-only">剩下的時間</span><span class="asleep-only">App 已鎖定</span></div>
+          <div class="t-value"><span class="awake-only">12:30</span><span class="asleep-only">0<span class="u">分鐘</span></span></div>
+          <div class="t-cap"><span class="awake-only">玩得開心，Mia！</span><span class="asleep-only">做個任務，賺更多時間。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="worlds" id="worlds">
+  <div class="w-copy">
+    <p class="kicker light"><span class="dot"></span> 只在 BeeZee</p>
+    <h2>每個好日子，都讓他們的世界長大。</h2>
+    <p>完成必做任務，就會填滿一格蜂蜜。七格組成一個蜂巢，每個蜂巢都會長出新東西：向日葵、彩虹、皇家蜂巢。滿一個月後，Zee 會飛向全新的世界。</p>
+    <ul class="w-facts">
+      <li><b>1 天</b><span>填滿一格</span></li>
+      <li><b>1 週</b><span>世界長大</span></li>
+      <li><b>128</b><span>個世界等你探訪</span></li>
+    </ul>
+    <p class="w-note">生病或漏掉一天，都不會失去任何東西。家長甚至可以手動補上一天。</p>
+  </div>
+  <div class="w-demo" aria-hidden="true">
+    <div class="w-phone">
+      <div class="w-scenes" id="w-scenes"></div>
+      <div class="w-top"><span class="w-place" id="w-place">草地 · 三葉草</span><span class="w-week" id="w-week">第 1 週，共 4 週</span></div>
+      <div class="w-comb" id="w-comb"></div>
+      <div class="w-msg" id="w-msg">完成任務，填滿一格</div>
+    </div>
+  </div>
+  <div class="w-tour" aria-label="128 個世界中的一部分">
+    <div class="w-track" id="w-track"></div>
+  </div>
+</section>
+
+<section class="features">
+  <h2 class="center">家長們想要的小細節</h2>
+  <div class="feat-grid">
+    <div class="feat f-sun"><span class="pic sun"><svg><use href="#i-moon"/></svg></span><h3>睡覺和上課時間</h3><p>各一個開關。安靜時段內不能使用分鐘，時段結束後 App 就會醒來。</p></div>
+    <div class="feat f-coral"><span class="pic coral"><svg><use href="#i-flame"/></svg></span><h3>值得慶祝的連續紀錄</h3><p>連續多天都完成了任務。大成就還有彩帶慶祝，讓孩子想一直做下去。</p></div>
+    <div class="feat f-grape"><span class="pic grape"><svg><use href="#i-language"/></svg></span><h3>九種語言</h3><p>英文、西班牙文、中文等。家裡每支手機都能選自己的語言。</p></div>
+    <div class="feat f-sky"><span class="pic sky"><svg><use href="#i-notifications"/></svg></span><h3>「可以多給一點時間嗎？」</h3><p>孩子可以說明理由來申請，由你決定，而且不能一直重複問。</p></div>
+    <div class="feat f-teal"><span class="pic teal"><svg><use href="#i-camera"/></svg></span><h3>拍照為證</h3><p>可以要求拍一張整理好的床。只有家長看得到，你決定之後就會刪除。</p></div>
+    <div class="feat f-pink"><span class="pic pink"><svg><use href="#i-gift"/></svg></span><h3>贈送與立即鎖定</h3><p>表現很棒的一天可以贈送額外分鐘，吃飯時也能一鍵鎖上所有手機。</p></div>
+  </div>
+</section>
+
+<section class="promise">
+  <svg class="shield"><use href="#i-shield-checkmark"/></svg>
+  <div>
+    <h2>你的家庭隱私受到保護。</h2>
+    <p>沒有廣告、不追蹤、不取得位置。BeeZee 從不讀取訊息、照片或瀏覽紀錄，在 iPhone 上甚至不知道你選了哪些 App。移除 BeeZee，所有限制隨即解除。 <a href="privacy.html">閱讀我們的隱私權政策</a>.</p>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2 class="center">全家一張票</h2>
+  <div class="price-ticket">
+    <div class="pt-top">
+      <div class="zee md"><img class="w" src="bee-wings.svg" alt=""><img src="bee-body.svg" alt=""></div>
+      <div>
+        <div class="t-label">BeeZee 家庭方案</div>
+        <div class="pt-price">$4.99<span>/月</span></div>
+        <div class="t-cap">或每年 $39.99，孩子人數不限</div>
+      </div>
+    </div>
+    <div class="tear"><i></i></div>
+    <div class="pt-stub">
+      <ul>
+        <li><svg><use href="#i-checkmark"/></svg>全部功能，每個孩子</li>
+        <li><svg><use href="#i-checkmark"/></svg>免費試用 7 天</li>
+        <li><svg><use href="#i-checkmark"/></svg>可隨時在「設定」中取消</li>
+      </ul>
+      <span class="store soon"><span><small>即將登陸</small>App Store</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <h2 class="center">家長常問的問題</h2>
+  <details><summary>孩子需要什麼裝置？</summary><p>一支 iOS 16.4 或更新版本的 iPhone 或 iPad。如果孩子的裝置在你的「家人共享」群組中設為兒童，效果最好。手足可以共用一台 iPad，各有各的分鐘。</p></details>
+  <details><summary>孩子可以直接刪掉 BeeZee 嗎？</summary><p>在透過「家人共享」設定的孩子裝置上，BeeZee 可以防止 App 被刪除。如果保護被關閉，你的手機上會出現警告。</p></details>
+  <details><summary>不用了會怎樣？</summary><p>在 App 裡移除孩子，或刪除 BeeZee，所有鎖定會立刻解除。手機上不會留下任何東西。</p></details>
+  <details><summary>支援哪些語言？</summary><p>英文、西班牙文、繁體與簡體中文、日文、韓文、印地文、法文和俄文。每支手機都能選自己的語言。</p></details>
+  <details><summary>有 Android 版嗎？</summary><p>正在測試中。請寄信到 <a href="mailto:support@getbeezee.app">support@getbeezee.app</a> ，即可搶先試用。</p></details>
+</section>
+
+<section class="last">
+  <div class="zee lg"><img class="w" src="bee-wings.svg" alt=""><img src="bee-body.svg" alt=""></div>
+  <h2>少吵架，多蜂蜜。</h2>
+  <span class="store soon"><span><small>即將登陸</small>App Store</span></span>
+</section>
+
+</main>
+<footer>
+  <div class="f-in">
+    <a class="brand small" href="zh-hant.html"><img src="bee.svg" alt="" width="28" height="28">BeeZee</a>
+    <p class="f-links"><a href="privacy.html">隱私權</a><a href="terms.html">條款</a><a href="support-zh-hant.html">說明</a><a href="delete-account.html">刪除帳號</a></p>
+    <p>有問題嗎？ <a href="mailto:support@getbeezee.app">support@getbeezee.app</a></p>
+    <p class="made">用蜂蜜釀成，獻給各地的家庭。</p>
+  </div>
+</footer>
+</body>
+</html>

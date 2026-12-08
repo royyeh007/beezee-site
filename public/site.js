@@ -12,23 +12,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const auto = setInterval(() => { state = state === 'awake' ? 'asleep' : 'awake'; set(state); }, 3500);
 });
 
-// The ad at the top: tries to play with sound; where the browser blocks that,
-// it plays muted with a small "Sound on" button in the corner that restarts it with sound.
+// The ad at the top. Phones only autoplay muted video, so it starts muted
+// (muted + playsinline are in the HTML). "Sound on" (or a tap on the video)
+// plays it from the start with sound. If autoplay is blocked (Low Power Mode),
+// the same button starts it.
 document.addEventListener('DOMContentLoaded', () => {
   const v = document.getElementById('ad');
   const b = document.getElementById('ad-sound');
   if (!v || !b) return;
-  const withSound = () => {
-    v.muted = false; v.loop = false; v.controls = true; b.hidden = true;
+  let withSound = false;
+  const start = () => {
+    withSound = true; v.muted = false; v.loop = false; v.controls = true; v.currentTime = 0;
+    b.hidden = true;
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
   };
-  const muted = () => {
-    v.muted = true; v.loop = true; v.controls = false; b.hidden = false;
-    v.play().catch(() => {});
-  };
-  v.muted = false;
-  v.play().then(withSound).catch(muted);
-  b.addEventListener('click', () => { withSound(); v.currentTime = 0; v.play(); });
-  v.addEventListener('ended', () => { if (!v.muted) { b.querySelector('span').textContent = 'Replay'; b.hidden = false; } });
+  b.addEventListener('click', (e) => { e.stopPropagation(); start(); });
+  v.addEventListener('click', () => { if (!withSound) start(); });
+  v.addEventListener('ended', () => { b.querySelector('span').textContent = (window.BZ_T || {})['Replay'] || 'Replay'; b.hidden = false; withSound = false; });
+  v.muted = true;
+  const p = v.play();
+  if (p) p.catch(() => {});
 });
 
 // The world demo: cells fill day by day, each full comb grows the world, then Zee flies on.
@@ -41,8 +44,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.appendChild(s);
 
   function start({ demo, tour }) {
+    const T = window.BZ_T || {};
+    const N = window.BZ_NAMES || { world: {}, stage: {} };
+    const t = (k, v = {}) => (T[k] || k).replace(/{{(\w+)}}/g, (_, x) => v[x]);
+    const wName = (w) => N.world[w.wk] || w.world;
+    const sName = (w) => N.stage[`${w.wk}.${w.sk}`] || w.stage;
     const track = document.getElementById('w-track');
-    const card = (w) => `<div class="w-card"><img loading="lazy" src="worlds/s${w.i}.svg" alt="${w.world}: ${w.stage}"><b>${w.world}</b><small>World ${w.worldNo}</small></div>`;
+    const card = (w) => `<div class="w-card"><img loading="lazy" src="worlds/s${w.i}.svg" alt="${wName(w)}"><b>${wName(w)}</b><small>${t('World {{n}}', { n: w.worldNo })}</small></div>`;
     track.innerHTML = tour.map(card).join('') + tour.map(card).join('');
 
     box.innerHTML = demo.map((d) => `<img src="worlds/s${d.i}.svg" alt="">`).join('');
@@ -52,20 +60,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const week = document.getElementById('w-week');
     const msg = document.getElementById('w-msg');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const next = wName(demo[4]);
 
     // Steps: for each of the meadow's 4 stages, days 0..7, then the next world.
     let st = 0, day = 0;
     const show = () => {
       const d = demo[st];
       imgs.forEach((im, i) => im.classList.toggle('on', i === st));
-      place.textContent = `${d.world} · ${d.stage}`;
-      week.textContent = st < 4 ? `Week ${st + 1} of 4` : 'World 2';
+      place.textContent = `${wName(d)} · ${sName(d)}`;
+      week.textContent = st < 4 ? t('Week {{n}} of 4', { n: st + 1 }) : t('World {{n}}', { n: 2 });
       comb.innerHTML = d.combs[day];
       msg.classList.remove('big');
-      if (st === 4) { msg.textContent = 'Welcome to the Pond!'; msg.classList.add('big'); }
-      else if (day === 7) { msg.textContent = st === 3 ? 'World complete! Fly to the Pond' : 'A full comb! Something new grew'; msg.classList.add('big'); comb.classList.remove('pop'); void comb.offsetWidth; comb.classList.add('pop'); }
-      else if (day === 0) msg.textContent = 'Do your tasks to fill a cell';
-      else msg.textContent = `${day} honey day${day > 1 ? 's' : ''} this week`;
+      if (st === 4) { msg.textContent = t('Welcome to the {{world}}!', { world: next }); msg.classList.add('big'); }
+      else if (day === 7) { msg.textContent = st === 3 ? t('World complete! Fly to the {{world}}', { world: next }) : t('A full comb! Something new grew'); msg.classList.add('big'); comb.classList.remove('pop'); void comb.offsetWidth; comb.classList.add('pop'); }
+      else if (day === 0) msg.textContent = t('Do your tasks to fill a cell');
+      else msg.textContent = day === 1 ? t('1 honey day this week') : t('{{n}} honey days this week', { n: day });
     };
     const tick = () => {
       if (st === 4) { st = 0; day = 0; }
@@ -80,4 +89,10 @@ document.addEventListener('DOMContentLoaded', () => {
       io.observe(box);
     } else { st = 3; day = 7; show(); }
   }
+});
+
+// Remember a language picked by hand, so the browser language no longer redirects.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('.lang-menu a');
+  if (a) try { localStorage.setItem('bz-lang', a.dataset.lang); } catch (_) {}
 });

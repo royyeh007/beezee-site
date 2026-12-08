@@ -362,3 +362,20 @@ video::cue { opacity: 0; }
   .w-card { width: 100px; } .w-card img { width: 100px; height: 142px; }
   .promise { padding: 36px 22px; }
 }
+
+/* ---------- language switcher ---------- */
+.top nav { display: flex; align-items: center; gap: 22px; }
+.lang { position: relative; }
+.lang summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; color: var(--muted); background: #fff; border: 2px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary svg { width: 18px; height: 18px; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); background: #fff; border-radius: 18px; box-shadow: 0 16px 40px rgba(58, 42, 30, .18); padding: 8px; display: grid; min-width: 170px; z-index: 20; }
+.lang-menu a { padding: 8px 12px; border-radius: 10px; color: var(--ink) !important; text-decoration: none; font-weight: 700; font-size: 15px; display: block !important; }
+.lang-menu a:hover, .lang-menu a[aria-current] { background: var(--honey-soft); }
+@media (max-width: 640px) { .lang summary span { display: none; } .lang summary { padding: 6px; } .top nav { gap: 14px; } }
+/* ---------- per-language tweaks ---------- */
+:lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { word-break: auto-phrase; }
+:lang(ja) h1, :lang(zh-Hans) h1, :lang(zh-Hant) h1, :lang(ko) h1 { font-size: clamp(40px, 5.6vw, 66px); line-height: 1.15; }
+:lang(ko) h1, :lang(ko) h2, :lang(ko) h3, :lang(ko) p { word-break: keep-all; }
+:lang(hi) h1 { line-height: 1.3; }
+:lang(ru) h1 { font-size: clamp(38px, 5.4vw, 64px); }
