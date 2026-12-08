@@ -20,8 +20,9 @@ python build.py
 1. Sign up at https://dash.cloudflare.com/sign-up (free plan).
 2. Workers & Pages, Create, Pages, Connect to Git. Allow access to this repo only.
 3. Build command: leave empty. Build output directory: `public`.
-4. Save and deploy. The site is live at `https://<name>.pages.dev`.
-5. Optional: Custom domains, add the domain you bought.
+4. Save and deploy.
+
+The site is live at https://getbeezee.app (the domain is attached by `routes` in `wrangler.jsonc`).
 
 Every push to `main` redeploys the site.
 
@@ -33,4 +34,4 @@ The pages to give the stores:
 | Support URL | `/support.html` |
 | Terms (EULA) link | `/terms.html` |
 | Google Play account deletion URL | `/delete-account.html` |
-| Marketing URL | `/` |
+| Marketing URL | `https://getbeezee.app/` |
