@@ -35,3 +35,9 @@ The pages to give the stores:
 | Terms (EULA) link | `/terms.html` |
 | Google Play account deletion URL | `/delete-account.html` |
 | Marketing URL | `https://getbeezee.app/` |
+
+## On launch day
+
+Set `APP_STORE_URL` in `build.py`, and swap the button for Apple's official
+"Download on the App Store" badge from https://developer.apple.com/app-store/marketing/guidelines/
+(Apple's rules don't allow a homemade badge).

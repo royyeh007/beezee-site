@@ -53,6 +53,8 @@ def mark_blanks(page_html: str) -> str:
 
 def page(title: str, body: str, description: str, home: bool = False) -> str:
     email = SETTINGS["[SUPPORT EMAIL]"] or "[SUPPORT EMAIL]"
+    sprite = (ROOT / "content" / "sprite.svg").read_text()
+    script = '<script src="site.js" defer></script>' if home else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,24 +64,43 @@ def page(title: str, body: str, description: str, home: bool = False) -> str:
 <meta name="description" content="{html.escape(description)}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
+<meta property="og:image" content="https://getbeezee.app/og.png">
+<meta name="theme-color" content="#FFC83D">
 <link rel="icon" href="bee.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+{script}
 </head>
 <body class="{'home' if home else 'doc'}">
+{sprite.replace('</svg>', HEX_SYMBOL + '</svg>', 1)}
 <header class="top">
-  <a class="brand" href="index.html"><img src="bee.svg" alt="" width="36" height="36"> BeeZee</a>
-  <nav><a href="support.html">Help</a></nav>
+  <a class="brand" href="index.html"><span class="zee logo"><img class="w" src="bee-wings.svg" alt=""><img src="bee-body.svg" alt=""></span>BeeZee</a>
+  <nav><a href="index.html#how">How it works</a><a href="index.html#pricing">Pricing</a><a href="support.html">Help</a></nav>
 </header>
 <main>
 {body}
 </main>
 <footer>
-  <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Help</a> · <a href="delete-account.html">Delete account</a></p>
-  <p>Questions? <a href="mailto:{html.escape(email)}">{html.escape(email)}</a></p>
+  <div class="f-in">
+    <a class="brand small" href="index.html"><img src="bee.svg" alt="" width="28" height="28">BeeZee</a>
+    <p class="f-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Help</a><a href="delete-account.html">Delete account</a></p>
+    <p>Questions? <a href="mailto:{html.escape(email)}">{html.escape(email)}</a></p>
+    <p class="made">Made with honey for families everywhere.</p>
+  </div>
 </footer>
 </body>
 </html>
 """
+
+
+def hexpts(cx, cy, r):
+    import math
+    return " ".join(f"{cx + r * math.cos(math.pi / 3 * i):.1f},{cy + r * math.sin(math.pi / 3 * i):.1f}" for i in range(6))
+
+
+HEX_SYMBOL = '<symbol id="comb" viewBox="0 0 120 72">' + "".join(
+    f'<polygon points="{hexpts(x, y, 10)}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>'
+    for x, y in [(74, 14), (91, 24), (108, 14), (91, 44), (108, 34), (108, 54)]) + "</symbol>"
 
 
 def legal_pages() -> None:
@@ -99,9 +120,9 @@ def simple_pages() -> None:
     for name in ("index", "support"):
         src = fill((ROOT / "content" / f"{name}.html").read_text())
         if APP_STORE_URL:
-            src = src.replace("<!--APPSTORE-->", f'<a class="button" href="{html.escape(APP_STORE_URL)}">Download on the App Store</a>')
+            src = src.replace("<!--APPSTORE-->", f'<a class="store" href="{html.escape(APP_STORE_URL)}"><span><small>Download on the</small>App Store</span></a>')
         else:
-            src = src.replace("<!--APPSTORE-->", '<span class="button soon">Coming soon to the App Store</span>')
+            src = src.replace("<!--APPSTORE-->", '<span class="store soon"><span><small>Coming soon to the</small>App Store</span></span>')
         title, desc, body = src.split("\n---\n", 2)
         out = page(title.strip(), mark_blanks(body), desc.strip(), home=(name == "index"))
         (OUT / f"{name}.html").write_text(out)

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; background: var(--bg); }
+#stage { position: relative; width: 540px; height: 960px; overflow: hidden; background: var(--bg); }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.bgcomb { position: absolute; color: var(--honey); opacity: .18; }
+.cap { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1.1; color: var(--ink); }
+.cap em { font-style: normal; background: linear-gradient(transparent 58%, var(--honey) 58%); padding: 0 4px; }
+.zee .w { animation: none; }
+.zee { animation: none !important; }
+/* hook */
+.hook { position: absolute; left: 40px; right: 40px; top: 300px; font-family: var(--display); font-weight: 600; font-size: 70px; line-height: 1.02; }
+.hook .w2 { display: inline-block; }
+.bub { position: absolute; background: #fff; border-radius: 26px; padding: 16px 22px; font-family: var(--display); font-weight: 600; font-size: 28px; box-shadow: 0 14px 30px rgba(58,42,30,.15); }
+.bub::after { content: ""; position: absolute; bottom: -12px; width: 26px; height: 26px; background: #fff; transform: rotate(45deg); border-radius: 4px; }
+.bub.a { left: 40px; top: 640px; } .bub.a::after { left: 34px; }
+.bub.b { right: 40px; top: 760px; background: var(--coral); color: #fff; } .bub.b::after { right: 34px; background: var(--coral); }
+/* logo */
+.wordmark { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-family: var(--display); font-weight: 600; font-size: 96px; }
+.tag { position: absolute; left: 0; right: 0; top: 680px; text-align: center; font-size: 30px; font-weight: 800; color: var(--muted); }
+/* big phone */
+.bp { position: absolute; left: 50%; top: 190px; width: 400px; height: 820px; margin-left: -200px; background: #1E1A17; border-radius: 62px; padding: 14px; box-shadow: 0 40px 80px rgba(58,42,30,.28), inset 0 0 0 2px #3a332e; }
+.bp .screen { border-radius: 50px; font-size: 18px; padding: 16px 22px; }
+.bp .status { font-size: 16px; }
+.bp .hi { font-size: 32px; }
+.bp .avatar { width: 44px; height: 44px; font-size: 20px; }
+.bp .task { padding: 14px; border-radius: 22px; margin-bottom: 12px; }
+.bp .task .tt { font-size: 19px; } .bp .task small { font-size: 15px; }
+.bp .pic { width: 54px; height: 54px; border-radius: 17px; } .bp .pic svg { width: 30px; height: 30px; }
+.bp .mini { font-size: 16px !important; padding: 8px 12px !important; border-radius: 12px !important; }
+.bp .done { width: 38px !important; height: 38px !important; } .bp .done svg { width: 20px !important; height: 20px !important; }
+.bp .sec { font-size: 22px; }
+.bp .ticket .t-value { font-size: 56px; }
+.finger { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: rgba(58,42,30,.22); border: 4px solid rgba(255,255,255,.8); opacity: 0; }
+.plus { position: absolute; font-family: var(--display); font-weight: 600; font-size: 40px; color: var(--good); opacity: 0; }
+.banner { position: absolute; left: 22px; right: 22px; top: 60px; display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.97); border-radius: 26px; padding: 16px; box-shadow: 0 16px 36px rgba(58,42,30,.18); font-size: 17px; line-height: 1.3; }
+.banner .n-icon { width: 48px; height: 48px; border-radius: 12px; } .banner .n-icon img { width: 38px; height: 38px; }
+.pbtn { display: flex; gap: 10px; margin-top: 10px; }
+.pbtn .btn { flex: 1; font-size: 20px; padding: 14px; border-radius: 16px; }
+.parentcard { background: #fff; border-radius: 24px; padding: 18px; box-shadow: var(--shadow); margin-top: 18px; }
+.parentcard .row { display: flex; gap: 12px; align-items: center; font-size: 19px; line-height: 1.3; }
+.parentcard small { color: var(--muted); font-weight: 700; }
+/* bank */
+.bigticket { position: absolute; left: 40px; right: 40px; top: 360px; }
+.bigticket .ticket-top { padding: 34px 30px; gap: 22px; }
+.bigticket .t-label { font-size: 16px; }
+.bigticket .t-value { font-size: 110px; }
+.bigticket .t-value .u { font-size: 38px; }
+.bigticket .t-cap { font-size: 22px; }
+.bigticket .comb { width: 150px; height: 90px; }
+.coin { position: absolute; width: 46px; height: 46px; color: var(--honey); filter: drop-shadow(0 4px 0 var(--honey-edge)); opacity: 0; }
+.applist { position: absolute; left: 60px; right: 60px; top: 720px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.app { position: relative; aspect-ratio: 1; border-radius: 26px; }
+.app .lk { position: absolute; inset: 0; border-radius: 26px; background: rgba(46,43,107,.82); color: var(--moon); display: flex; align-items: center; justify-content: center; opacity: 0; }
+.app .lk svg { width: 40px; height: 40px; }
+/* end */
+.endzee { position: absolute; left: 50%; top: 250px; width: 220px; height: 220px; margin-left: -110px; }
+.end .wordmark { top: 500px; }
+.end .tag2 { position: absolute; left: 0; right: 0; top: 620px; text-align: center; font-family: var(--display); font-weight: 600; font-size: 38px; }
+.pill { position: absolute; left: 50%; transform: translateX(-50%); top: 720px; background: var(--ink); color: #fff; border-radius: 999px; padding: 16px 30px; font-family: var(--display); font-weight: 600; font-size: 28px; white-space: nowrap; box-shadow: 0 6px 0 #1d140d; }
+.url { position: absolute; left: 0; right: 0; top: 830px; text-align: center; font-weight: 900; font-size: 26px; color: var(--muted); letter-spacing: .02em; }
+.dripTop { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: var(--honey); -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H1200V18C1170%2018%201162%2022%201158%2034C1154%2048%201140%2050%201136%2036C1132%2022%201120%2018%201090%2018C1040%2018%201030%2022%201026%2046C1022%2066%201002%2066%20998%2046C994%2026%20984%2018%20950%2018C900%2018%20880%2020%20876%2028C872%2036%20858%2036%20854%2028C850%2020%20830%2018%20780%2018C730%2018%20716%2022%20712%2040C708%2058%20688%2058%20684%2040C680%2022%20668%2018%20620%2018C560%2018%20548%2020%20544%2030C540%2040%20526%2040%20522%2030C518%2020%20500%2018%20450%2018C400%2018%20388%2022%20384%2052C381%2070%20361%2070%20358%2052C354%2022%20342%2018%20300%2018C250%2018%20236%2020%20232%2032C228%2044%20212%2044%20208%2032C204%2020%20190%2018%20140%2018C100%2018%2088%2022%2084%2042C80%2060%2060%2060%2056%2042C52%2022%2040%2018%200%2018Z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") bottom / 540px 70px repeat-x, linear-gradient(#000, #000) top / 100% 52px no-repeat; }
+</style></head>
+<body>
+<!--SPRITE-->
+<div id="stage">
+  <!-- 0 hook -->
+  <div class="scene" id="s0">
+    <svg class="bgcomb" style="left:330px;top:60px;width:240px;height:150px"><use href="#comb"/></svg>
+    <div class="hook"><span class="w2" id="h1">Screen time</span><br><span class="w2" id="h2">fights.</span><br><span style="font-size:52px;color:var(--coral)"><span class="w2" id="h3">Every.</span> <span class="w2" id="h4">Single.</span> <span class="w2" id="h5">Night.</span></span></div>
+    <div class="bub a" id="b1">“Five more minutes!”</div>
+    <div class="bub b" id="b2">“I'm almost done!”</div>
+  </div>
+  <!-- 1 meet -->
+  <div class="scene" id="s1">
+    <div class="dripTop" id="drip"></div>
+    <div class="zee" id="z1" style="position:absolute;width:240px;height:240px"><img class="w" src="assets/bee-wings.svg"><img src="assets/bee-body.svg"></div>
+    <div class="wordmark" id="wm">BeeZee</div>
+    <div class="tag" id="tg">Screen time kids <span style="color:var(--ink);background:linear-gradient(transparent 58%,var(--honey) 58%)">earn</span></div>
+  </div>
+  <!-- 2 kid -->
+  <div class="scene" id="s2">
+    <div class="cap">They do <em>the chores</em></div>
+    <div class="bp" id="p2"><div class="screen">
+      <div class="status"><span>4:05</span><span class="notch"></span><span class="bars"></span></div>
+      <div class="app-top"><span class="hi">Hi Mia!</span><span class="avatar coral">M</span></div>
+      <div class="sec">Today</div>
+      <div class="task" id="t1"><span class="pic teal"><svg><use href="#i-paw"/></svg></span><span class="tt">Feed Biscuit<small>+10 min</small></span><span class="mini" id="t1b">I did it</span><span class="done" id="t1d" style="display:none"><svg><use href="#i-checkmark"/></svg></span></div>
+      <div class="task"><span class="pic sky"><svg><use href="#i-book"/></svg></span><span class="tt">Reading, 20 min<small>Must-do · +15 min</small></span><span class="done"><svg><use href="#i-checkmark"/></svg></span></div>
+      <div class="task"><span class="pic grape"><svg><use href="#i-bed"/></svg></span><span class="tt">Make your bed<small>+5 min</small></span><span class="done"><svg><use href="#i-checkmark"/></svg></span></div>
+      <div class="task"><span class="pic coral"><svg><use href="#i-restaurant"/></svg></span><span class="tt">Clear the table<small>+10 min</small></span><span class="mini">I did it</span></div>
+      <div class="task"><span class="pic pink"><svg><use href="#i-brush"/></svg></span><span class="tt">Brush teeth<small>+5 min</small></span><span class="mini">I did it</span></div>
+    </div></div>
+    <div class="finger" id="f2"></div>
+    <div class="plus" id="pl2">+10 min</div>
+  </div>
+  <!-- 3 parent -->
+  <div class="scene" id="s3">
+    <div class="cap">You approve <em>with a tap</em></div>
+    <div class="bp" id="p3"><div class="screen" style="background:#F4F7FF">
+      <div class="status"><span>4:06</span><span class="notch"></span><span class="bars"></span></div>
+      <div class="app-top"><span class="hi">The Riveras</span><span class="avatar" style="background:var(--sky)">R</span></div>
+      <div class="sec">Waiting for you</div>
+      <div class="parentcard">
+        <div class="row"><span class="avatar coral">M</span><div><b>Mia</b> fed Biscuit<br><small>Just now · +10 min</small></div></div>
+        <div class="pbtn"><span class="btn green" id="ap"><svg><use href="#i-checkmark"/></svg><span id="apt">Approve</span></span><span class="btn plain">Send back</span></div>
+      </div>
+      <div class="parentcard"><div class="row"><span class="avatar" style="background:var(--grape)">L</span><div><b>Leo</b><br><small>30 min in the bank · apps locked</small></div></div></div>
+    </div></div>
+    <div class="banner" id="bn" style="top:236px;left:70px;right:70px"><span class="n-icon"><img src="assets/bee.svg"></span><div><b>BeeZee</b><br>Mia did “Feed Biscuit”. Approve?</div></div>
+    <div class="finger" id="f3"></div>
+  </div>
+  <!-- 4 bank -->
+  <div class="scene" id="s4">
+    <div class="cap">Minutes go in<br><em>the honey bank</em></div>
+    <div class="bigticket"><div class="ticket" id="tk4">
+      <svg class="comb"><use href="#comb"/></svg>
+      <div class="ticket-top">
+        <div class="zee lg" id="z4" style="width:150px;height:150px"><img class="w" src="assets/bee-wings.svg"><img src="assets/bee-body.svg"></div>
+        <div><div class="t-label">In the bank</div><div class="t-value"><span id="n4">35</span><span class="u">min</span></div></div>
+      </div>
+    </div></div>
+    <div id="coins"></div>
+  </div>
+  <!-- 5 lock -->
+  <div class="scene" id="s5">
+    <div class="cap" id="c5">Time's up?<br><em>Apps lock.</em></div>
+    <div class="bigticket"><div class="ticket" id="tk5">
+      <svg class="comb"><use href="#comb"/></svg>
+      <div class="ticket-top">
+        <div class="zee lg" id="z5" style="width:150px;height:150px">
+          <img class="w awake-only" src="assets/bee-wings.svg"><img class="awake-only" src="assets/bee-body.svg">
+          <img class="asleep-only" src="assets/bee-sleepy.svg">
+          <span class="zzz asleep-only" style="font-size:30px;right:-24px">z<i style="font-size:36px">z</i><b style="font-size:44px">z</b></span>
+        </div>
+        <div><div class="t-label"><span class="awake-only">Time left</span><span class="asleep-only">Apps are locked</span></div>
+        <div class="t-value"><span class="awake-only" id="n5">0:03</span><span class="asleep-only">0<span class="u">min</span></span></div>
+        <div class="t-cap"><span class="asleep-only">Do a task to earn more.</span><span class="awake-only">Almost done!</span></div></div>
+      </div>
+    </div></div>
+    <div class="applist">
+      <div class="app" style="background:#FF5A5F"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
+      <div class="app" style="background:#7C5CE6"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
+      <div class="app" style="background:#14A89A"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
+      <div class="app" style="background:#3B86F7"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
+    </div>
+  </div>
+  <!-- 6 end -->
+  <div class="scene end" id="s6">
+    <svg class="bgcomb" style="left:-40px;top:40px;width:260px;height:160px"><use href="#comb"/></svg>
+    <svg class="bgcomb" style="right:-40px;bottom:30px;width:260px;height:160px;transform:scaleX(-1)"><use href="#comb"/></svg>
+    <div class="zee endzee" id="z6"><img class="w" src="assets/bee-wings.svg"><img src="assets/bee-body.svg"></div>
+    <div class="wordmark" id="wm6">BeeZee</div>
+    <div class="tag2" id="tg6">Chores first. Screen time after.</div>
+    <div class="pill" id="pill6">Try it free for 7 days</div>
+    <div class="url" id="url6">getbeezee.app</div>
+  </div>
+</div>
+<script>
+const D = window.D || [3.6, 3.8, 4.4, 3.6, 3.6, 4.8, 5.2];
+const S = []; { let a = 0; for (const d of D) { S.push(a); a += d; } }
+window.TOTAL = D.reduce((a, b) => a + b, 0);
+const $ = (id) => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const p = (u, a, b) => cl((u - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eb = (x) => { const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const ei = (x) => x * x;
+const pop = (el, u, a, dur = .35) => { const k = p(u, a, a + dur); el.style.opacity = k > 0 ? 1 : 0; el.style.transform = `scale(${k > 0 ? eb(k) : 0})`; };
+function flap(z, t, sp = 1) { const w = z.querySelector('.w'); if (w) { const s = Math.sin(t * 44 * sp); w.style.transform = `scaleY(${0.9 + 0.1 * s}) scaleX(${1 + 0.02 * s})`; } }
+// coins
+const coins = $('coins');
+for (let i = 0; i < 7; i++) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); c.setAttribute('class', 'coin'); c.innerHTML = '<use href="#hex"/>'; coins.appendChild(c); }
+
+window.render = function (t) {
+  for (let i = 0; i < D.length; i++) {
+    const u = t - S[i], d = D[i], el = $('s' + i);
+    const fin = i === 0 ? 1 : p(u, 0, .3), fout = i === D.length - 1 ? 1 : 1 - p(u, d - .05, d + .25);
+    const vis = Math.min(fin, fout);
+    el.style.opacity = vis;
+    el.style.display = vis > 0 ? 'block' : 'none';
+    if (vis <= 0) continue;
+    el.style.transform = `translateY(${(1 - eo(fin)) * 30}px)`;
+    SC[i](u, d, t);
+  }
+};
+const SC = [
+  (u) => { // hook
+    ['h1', 'h2', 'h3', 'h4', 'h5'].forEach((id, k) => { const a = [0, .35, 1.2, 1.6, 2.0][k]; const x = p(u, a, a + .35); const e = $(id); e.style.opacity = x; e.style.transform = `translateY(${(1 - eb(x)) * 40}px)`; });
+    pop($('b1'), u, .6); pop($('b2'), u, 1.4);
+    $('b1').style.transform += ` rotate(${-3 + Math.sin(u * 7) * 2}deg)`;
+    $('b2').style.transform += ` rotate(${3 + Math.sin(u * 8 + 1) * 2}deg)`;
+  },
+  (u, d, t) => { // meet
+    const k = eo(p(u, 0, 1.3));
+    const x = -260 + (150 + 260) * k, y = 520 - 260 * Math.sin(k * Math.PI * .5) - 60 * Math.sin(k * Math.PI * 2) * (1 - k);
+    const z = $('z1'); z.style.left = x + 'px'; z.style.top = (y + Math.sin(u * 3) * 8) + 'px'; z.style.transform = `rotate(${(1 - k) * 25 + Math.sin(u * 3) * 4}deg)`; flap(z, t);
+    $('drip').style.transform = `translateY(${-120 + 120 * eo(p(u, 0, .7))}px)`;
+    const w = p(u, .9, 1.4); $('wm').style.opacity = w; $('wm').style.transform = `translateY(${(1 - eb(w)) * 30}px)`;
+    const g = p(u, 1.3, 1.8); $('tg').style.opacity = g; $('tg').style.transform = `translateY(${(1 - eo(g)) * 20}px)`;
+  },
+  (u) => { // kid
+    const k = eo(p(u, 0, .6)); $('p2').style.transform = `translateY(${(1 - k) * 200}px)`;
+    // finger to "I did it" of first task
+    const f = $('f2'); const tapAt = 1.7;
+    const fx = 395, fy = 418;
+    f.style.left = (fx + (1 - eo(p(u, .8, tapAt))) * 80) + 'px'; f.style.top = (fy + (1 - eo(p(u, .8, tapAt))) * 160) + 'px';
+    f.style.opacity = p(u, .8, 1.0) * (1 - p(u, tapAt + .3, tapAt + .6));
+    const press = u > tapAt && u < tapAt + .25; f.style.transform = `scale(${press ? .8 : 1})`;
+    const done = u > tapAt + .12; $('t1b').style.display = done ? 'none' : ''; $('t1d').style.display = done ? '' : 'none';
+    $('t1d').style.transform = `scale(${done ? eb(p(u, tapAt + .12, tapAt + .45)) : 0})`;
+    const pl = p(u, tapAt + .2, tapAt + 1.4); const P = $('pl2'); P.style.left = '250px'; P.style.top = (400 - 90 * eo(pl)) + 'px'; P.style.opacity = pl > 0 ? (pl < .7 ? 1 : 1 - (pl - .7) / .3) : 0;
+    $('t1').style.transform = `scale(${1 + .04 * Math.sin(p(u, tapAt, tapAt + .4) * Math.PI)})`;
+  },
+  (u) => { // parent
+    const k = eo(p(u, 0, .5)); $('p3').style.transform = `translateY(${(1 - k) * 200}px)`;
+    const b = $('bn'); const bi = eb(p(u, .3, .75)), bo = p(u, 1.3, 1.6);
+    b.style.transform = `translateY(${(1 - bi) * -200 - bo * 260}px)`; b.style.opacity = 1 - bo;
+    const f = $('f3'); const tapAt = 2.0; const fx = 110, fy = 560;
+    f.style.left = (fx + (1 - eo(p(u, 1.3, tapAt))) * 120) + 'px'; f.style.top = (fy + (1 - eo(p(u, 1.3, tapAt))) * 200) + 'px';
+    f.style.opacity = p(u, 1.3, 1.5) * (1 - p(u, tapAt + .3, tapAt + .6));
+    f.style.transform = `scale(${u > tapAt && u < tapAt + .25 ? .8 : 1})`;
+    const ok = u > tapAt + .1; $('apt').textContent = ok ? 'Approved!' : 'Approve';
+    $('ap').style.transform = `scale(${1 + .08 * Math.sin(p(u, tapAt + .1, tapAt + .5) * Math.PI)})`;
+  },
+  (u, d, t) => { // bank
+    const k = eb(p(u, 0, .5)); $('tk4').style.transform = `scale(${.8 + .2 * k})`;
+    const n = Math.round(35 + 10 * eo(p(u, .9, 2.0))); $('n4').textContent = n;
+    flap($('z4'), t); $('z4').style.transform = `translateY(${Math.sin(u * 3) * 5}px) rotate(${Math.sin(u * 2.5) * 4}deg)`;
+    [...coins.children].forEach((c, i) => {
+      const a = .5 + i * .14, q = p(u, a, a + .6);
+      const sx = 60 + i * 70, sy = 960, tx = 360, ty = 470;
+      c.style.left = (sx + (tx - sx) * eo(q)) + 'px'; c.style.top = (sy + (ty - sy) * eo(q) - Math.sin(q * Math.PI) * 120) + 'px';
+      c.style.opacity = q > 0 && q < 1 ? 1 : 0; c.style.transform = `rotate(${q * 360}deg) scale(${1 - .4 * q})`;
+    });
+    $('tk4').style.transform += ` scale(${1 + .03 * Math.sin(p(u, .9, 2.0) * Math.PI * 6) * (1 - p(u, .9, 2.0))})`;
+  },
+  (u, d, t) => { // lock
+    const secs = Math.max(0, 3 - Math.floor(p(u, .2, 1.7) * 3.999)); $('n5').textContent = '0:0' + secs;
+    const asleep = u > 1.8; $('tk5').classList.toggle('asleep', asleep);
+    const z = $('z5'); if (!asleep) { flap(z, t); z.style.transform = `translateY(${Math.sin(u * 3) * 5}px)`; } else { z.style.transform = `scale(${1 + .03 * Math.sin(u * 2)})`; }
+    $('tk5').style.transform = `scale(${1 + .05 * Math.sin(p(u, 1.75, 2.1) * Math.PI)})`;
+    document.querySelectorAll('#s5 .lk').forEach((l, i) => { const q = p(u, 2.0 + i * .12, 2.3 + i * .12); l.style.opacity = q; l.style.transform = `scale(${q > 0 ? eb(q) : 0})`; });
+    document.querySelectorAll('#s5 .zzz i, #s5 .zzz b').forEach((x) => x.style.animation = 'none');
+  },
+  (u, d, t) => { // end
+    const z = $('z6'); const k = eb(p(u, 0, .6)); z.style.transform = `scale(${k}) translateY(${Math.sin(u * 2.6) * 10}px) rotate(${Math.sin(u * 2) * 5}deg)`; flap(z, t);
+    [['wm6', .4], ['tg6', .8], ['url6', 1.6]].forEach(([id, a]) => { const q = p(u, a, a + .4); $(id).style.opacity = q; $(id).style.transform = `translateY(${(1 - eo(q)) * 24}px)`; });
+    const q = p(u, 1.2, 1.6); $('pill6').style.opacity = q; $('pill6').style.transform = `translateX(-50%) scale(${q > 0 ? eb(q) : 0})`;
+  },
+];
+window.render(0);
+</script>
+</body></html>
