@@ -2,7 +2,9 @@
 {
   "name": "beezee-site",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" },
+  // worker.js adds byte-range support for videos (iPhone Safari needs it)
+  "main": "worker.js",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/*.mp4"] },
   "workers_dev": true,
   "routes": [
     { "pattern": "getbeezee.app", "custom_domain": true },
