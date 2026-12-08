@@ -13,8 +13,8 @@ children earn screen time by doing them. This policy explains what
 information BeeZee keeps, why, who can see it, how long we keep it, and the
 choices you have.
 
-BeeZee is run by [OWNER LEGAL NAME, e.g. "TD Solve LLC"], [POSTAL ADDRESS]
-("we", "us"). You can reach us at [SUPPORT EMAIL].
+BeeZee is run by Triple Dynamic Solutions LLC, an Illinois limited liability company, 835 Freeman Rd, Hoffman Estates, IL 60192-1418, United States
+("we", "us"). You can reach us at support@getbeezee.app.
 
 ## The short version
 
@@ -50,7 +50,7 @@ who process it only on our behalf.
 their child in the app, ask us for a copy, ask us to delete it, or stop us
 from collecting more. Removing a child in the app deletes that child's
 information. Unlinking a child's phone stops collection from that phone.
-You can also email [SUPPORT EMAIL]; we will answer within 30 days.
+You can also email support@getbeezee.app; we will answer within 30 days.
 
 If we learn we have collected information from a child without a parent's
 consent, we delete it.
@@ -132,11 +132,11 @@ BeeZee, and review it every year.
 
 You can see and change your family's information in the app, and delete
 your account under **Settings, Delete my account**. You can also ask us at
-[SUPPORT EMAIL] for a copy of your information, to correct it, or to
+support@getbeezee.app for a copy of your information, to correct it, or to
 delete it. We will not treat you differently for asking.
 
 **If you live in the European Economic Area, the United Kingdom or
-Switzerland:** [OWNER LEGAL NAME] is the controller. We rely on our
+Switzerland:** Triple Dynamic Solutions LLC is the controller. We rely on our
 contract with you to run BeeZee for your family, on a parent's consent for
 the information about their child and for voice recordings and photos, and
 on our legitimate interest in keeping the service secure. You may also
@@ -159,6 +159,6 @@ where the law requires it.
 
 ## Contact
 
-[OWNER LEGAL NAME]
-[POSTAL ADDRESS]
-[SUPPORT EMAIL]
+Triple Dynamic Solutions LLC
+835 Freeman Rd, Hoffman Estates, IL 60192-1418, United States
+support@getbeezee.app

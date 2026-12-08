@@ -23,7 +23,7 @@ settings.
 
 ## By email
 
-If you no longer have the app, email [SUPPORT EMAIL] from the address you
+If you no longer have the app, email support@getbeezee.app from the address you
 sign in with, and write "Delete my BeeZee account". We will confirm it is
 your account and delete it within 30 days, and reply when it is done.
 

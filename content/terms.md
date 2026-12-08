@@ -8,7 +8,7 @@ ones a lawyer should check for your state.
 
 **Effective date:** [DATE]
 
-These terms are an agreement between you and [OWNER LEGAL NAME]
+These terms are an agreement between you and Triple Dynamic Solutions LLC
 ("we", "us") about your use of the BeeZee app and service ("BeeZee"). By
 creating an account or using BeeZee you agree to them. If you do not agree,
 do not use BeeZee. Our [Privacy Policy](privacy.md) explains how we handle
@@ -24,7 +24,7 @@ for your family's use of BeeZee, including your children's.
 
 ## 2. Your account
 
-Keep your sign-in details secure and tell us at [SUPPORT EMAIL] if you think
+Keep your sign-in details secure and tell us at support@getbeezee.app if you think
 someone else has used your account. You can invite another parent to your
 family; every parent in a family can see and change the family's
 information. You can delete your account at any time in **Settings, Delete
@@ -146,10 +146,10 @@ as a consumer where you live.
 
 ## 14. Disputes
 
-Please contact us first at [SUPPORT EMAIL]; most problems can be sorted out
-that way. These terms are governed by the laws of [STATE], USA, without
+Please contact us first at support@getbeezee.app; most problems can be sorted out
+that way. These terms are governed by the laws of the State of Illinois, USA, without
 regard to its conflict-of-law rules. Any dispute that is not resolved
-informally will be heard in the state or federal courts in [COUNTY, STATE],
+informally will be heard in the state or federal courts in Cook County, Illinois,
 or in small-claims court where you live if it qualifies. If you live in the
 EU or UK, you may also bring a claim in your own country's courts, and its
 mandatory consumer laws still apply. [ATTORNEY: ARBITRATION CLAUSE OR NOT.]
@@ -163,6 +163,6 @@ the whole agreement between you and us about BeeZee.
 
 ## Contact
 
-[OWNER LEGAL NAME]
-[POSTAL ADDRESS]
-[SUPPORT EMAIL]
+Triple Dynamic Solutions LLC
+835 Freeman Rd, Hoffman Estates, IL 60192-1418, United States
+support@getbeezee.app
