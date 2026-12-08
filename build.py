@@ -16,7 +16,7 @@ import markdown
 
 # ---- Fill these in -------------------------------------------------------
 SETTINGS = {
-    "[SUPPORT EMAIL]": "",  # e.g. "hello@beezee.app"
+    "[SUPPORT EMAIL]": "support@getbeezee.app",
     "[OWNER LEGAL NAME]": "",  # e.g. "TD Solve LLC"
     '[OWNER LEGAL NAME, e.g. "TD Solve LLC"]': "",  # same value as above
     "[POSTAL ADDRESS]": "",

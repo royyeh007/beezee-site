@@ -1,8 +1,11 @@
 // Lets Cloudflare serve the site as a Worker with static assets.
-// Cloudflare Pages ignores this file and uses the "public" output folder.
 {
   "name": "beezee-site",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public" },
-  "workers_dev": true
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "getbeezee.app", "custom_domain": true },
+    { "pattern": "www.getbeezee.app", "custom_domain": true }
+  ]
 }
