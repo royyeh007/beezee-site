@@ -248,6 +248,12 @@ footer p { margin: 0; }
 mark.blank { background: #FDE6E8; color: #C7323E; padding: 0 3px; border-radius: 4px; font-weight: 800; }
 
 /* ---------- small screens ---------- */
+/* ---------- privacy badge (hero) ---------- */
+.privacy-badge { display: flex; gap: 14px; align-items: center; background: #E6F6EC; border: 2px solid #BFE8CE; border-radius: 22px; padding: 14px 18px; margin: 26px 0 16px; max-width: 520px; }
+.pb-shield { width: 42px; height: 42px; color: var(--good); flex: none; }
+.privacy-badge b { display: block; font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.2; }
+.privacy-badge span { display: block; color: var(--muted); font-size: 15px; font-weight: 700; line-height: 1.4; margin-top: 2px; }
+
 /* ---------- hero video ---------- */
 .hero-video { position: absolute; left: 50%; top: 0; width: 320px; aspect-ratio: 9 / 16; margin-left: -160px; border-radius: 30px; overflow: hidden; background: var(--bg); border: 6px solid #fff; box-shadow: 0 0 0 2px var(--line), 0 30px 60px rgba(58, 42, 30, .18); }
 .hero-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -318,4 +324,40 @@ mark.blank { background: #FDE6E8; color: #C7323E; padding: 0 3px; border-radius:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .scribble path { stroke-dashoffset: 0; }
+}
+
+/* ---------- phone layout ---------- */
+@media (max-width: 640px) {
+  .top nav a:nth-child(2) { display: inline; }
+  .hero { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-top: 18px; }
+  .hero-copy { display: contents; }
+  .hero .kicker { order: 1; align-self: flex-start; font-size: 12px; }
+  .hero h1 { order: 2; font-size: 44px; margin-top: 14px; }
+  .hero-stage { order: 3; height: auto; margin: 6px 0 10px; }
+  .hero-stage .flight { display: none; }
+  .hero-video { position: relative; left: auto; margin: 0 auto; width: min(78vw, 300px); }
+  .hero .lead { order: 4; font-size: 18px; margin-top: 18px; }
+  .hero .cta-row { order: 5; margin: 6px 0 4px; gap: 18px; }
+  .hero .privacy-badge { order: 6; margin: 18px 0 14px; }
+  .hero .ticks { order: 7; }
+
+  .diff { padding-top: 48px; }
+  .diff-grid, .feat-grid { gap: 12px; margin-top: 20px; }
+  .d-card, .feat { display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: start; padding: 16px; border-radius: 20px; }
+  .d-card .pic, .feat .pic { grid-row: span 2; width: 46px; height: 46px; border-radius: 14px; margin: 0; }
+  .d-card .pic svg, .feat .pic svg { width: 24px; height: 24px; }
+  .d-card h3, .feat h3 { font-size: 18px; margin: 2px 0 4px; }
+  .d-card p, .feat p { font-size: 15px; line-height: 1.5; }
+  h2 { font-size: 32px; }
+  .sub { font-size: 17px; }
+
+  .w-facts { flex-wrap: nowrap; gap: 8px; }
+  .w-facts li { flex: 1; padding: 8px 10px; border-radius: 14px; }
+  .w-facts b { font-size: 20px; }
+  .w-facts span { font-size: 12px; }
+  .w-phone { width: min(70vw, 270px); }
+  .w-comb { width: 64%; height: auto; aspect-ratio: 1; margin-left: -32%; }
+  .w-msg { font-size: 14px; }
+  .w-card { width: 100px; } .w-card img { width: 100px; height: 142px; }
+  .promise { padding: 36px 22px; }
 }
