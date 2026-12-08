@@ -12,15 +12,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const auto = setInterval(() => { state = state === 'awake' ? 'asleep' : 'awake'; set(state); }, 3500);
 });
 
-// The ad at the top: plays muted on its own; one tap plays it from the start with sound.
+// The ad at the top: tries to play with sound; where the browser blocks that,
+// it plays muted with a small "Sound on" button in the corner that restarts it with sound.
 document.addEventListener('DOMContentLoaded', () => {
   const v = document.getElementById('ad');
   const b = document.getElementById('ad-sound');
   if (!v || !b) return;
-  b.addEventListener('click', () => {
-    v.muted = false; v.loop = false; v.controls = true; v.currentTime = 0; v.play();
-    b.classList.add('hide');
-  });
+  const withSound = () => {
+    v.muted = false; v.loop = false; v.controls = true; b.hidden = true;
+  };
+  const muted = () => {
+    v.muted = true; v.loop = true; v.controls = false; b.hidden = false;
+    v.play().catch(() => {});
+  };
+  v.muted = false;
+  v.play().then(withSound).catch(muted);
+  b.addEventListener('click', () => { withSound(); v.currentTime = 0; v.play(); });
+  v.addEventListener('ended', () => { if (!v.muted) { b.querySelector('span').textContent = 'Replay'; b.hidden = false; } });
 });
 
 // The world demo: cells fill day by day, each full comb grows the world, then Zee flies on.
