@@ -139,32 +139,30 @@ def sparkle():
 
 
 fx = np.zeros(N)
+def L(name):
+    x, _ = sf.read(f'sfx/{name}.wav')
+    return x / max(1e-9, np.abs(x).max())
+LIFT, POP, PRESS, FILL, GROW, JINGLE, CLOSE = L('lift'), L('pop0'), L('press'), L('fill'), L('grow'), L('jingle'), L('close')
+PL = [L(f'plink{i}') for i in range(7)]
+# scene changes: the app's soft marimba lift instead of a noise whoosh
 for s in S[1:]:
-    put(fx, whoosh(), s - 0.15, 0.5)
-put(fx, pop(), 0.6); put(fx, pop(), 1.4)
-for x in (1.2, 1.6, 2.0):
-    put(fx, tick(), x, 0.7)
-put(fx, sparkle(), S[1] + 1.0)
-put(fx, tap(), S[2] + 1.7); put(fx, chime([1047, 1319, 1568]), S[2] + 1.82)
-put(fx, chime([1319, 1047], 0.12, 0.25), S[3] + 0.35)
-put(fx, tap(), S[3] + 2.0); put(fx, chime([1047, 1568, 2093]), S[3] + 2.12)
+    put(fx, LIFT, s - 0.05, 0.22)
+put(fx, POP, 0.6, 0.4); put(fx, POP, 1.4, 0.4)
+put(fx, GROW, S[1] + 0.9, 0.4)
+put(fx, PRESS, S[2] + 1.7, 0.5); put(fx, chime([1047, 1319, 1568]), S[2] + 1.82)
+put(fx, PRESS, S[3] + 2.0, 0.5); put(fx, chime([1047, 1568, 2093]), S[3] + 2.12)
 for i in range(7):
-    put(fx, plink(1400 + 120 * i), S[4] + 0.5 + i * 0.14 + 0.6)
-for x in (0.2, 0.7, 1.2):
-    put(fx, tick(), S[5] + x)
-put(fx, clunk(), S[5] + 1.8)
-for i in range(4):
-    put(fx, tap(), S[5] + 2.15 + i * 0.12, 0.6)
+    put(fx, PL[i], S[4] + 0.5 + i * 0.14 + 0.6, 0.35)
+put(fx, CLOSE, S[5] + 1.8, 0.5)
 for i in range(7):
-    put(fx, plink(1200 + 110 * i), S[6] + 0.5 + i * 0.17, 0.8)
-put(fx, chime([1047, 1319, 1568], 0.08, 0.25), S[6] + 1.52)
-for i, x in enumerate((2.0, 2.4, 2.8)):
-    put(fx, sparkle(), S[6] + x, 0.6)
-put(fx, chime([1319, 1568, 2093, 2637], 0.08, 0.25), S[6] + 3.05)
-put(fx, whoosh(), S[6] + 3.3, 0.5)
+    put(fx, PL[i], S[6] + 0.5 + i * 0.17, 0.4)
+put(fx, FILL, S[6] + 1.52, 0.45)
+for x in (2.0, 2.4, 2.8):
+    put(fx, GROW, S[6] + x, 0.3)
+put(fx, JINGLE, S[6] + 3.05, 0.45)
 for i in range(9):
-    put(fx, pop(), S[6] + 3.6 + i * 0.08, 0.35)
-put(fx, sparkle(), S[7] + 0.4); put(fx, chime([1047, 1319, 1568, 2093], 0.1, 0.22), S[7] + 1.25)
+    put(fx, POP, S[6] + 3.6 + i * 0.08, 0.18)
+put(fx, JINGLE, S[7] + 0.4, 0.35)
 
 # ---------- voice ----------
 voice = np.zeros(N)
