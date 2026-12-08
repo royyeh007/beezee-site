@@ -1,7 +1,7 @@
 import numpy as np, soundfile as sf, subprocess
 
 sr = 44100
-D = [3.6, 3.8, 4.4, 3.6, 3.6, 4.8, 5.2]
+D = [3.6, 3.8, 4.4, 3.6, 3.6, 4.8, 5.4, 5.2]
 S = np.cumsum([0] + D[:-1])
 TOTAL = sum(D)
 N = int(TOTAL * sr)
@@ -155,12 +155,22 @@ for x in (0.2, 0.7, 1.2):
 put(fx, clunk(), S[5] + 1.8)
 for i in range(4):
     put(fx, tap(), S[5] + 2.15 + i * 0.12, 0.6)
-put(fx, sparkle(), S[6] + 0.4); put(fx, chime([1047, 1319, 1568, 2093], 0.1, 0.22), S[6] + 1.25)
+for i in range(7):
+    put(fx, plink(1200 + 110 * i), S[6] + 0.5 + i * 0.17, 0.8)
+put(fx, chime([1047, 1319, 1568], 0.08, 0.25), S[6] + 1.52)
+for i, x in enumerate((2.0, 2.4, 2.8)):
+    put(fx, sparkle(), S[6] + x, 0.6)
+put(fx, chime([1319, 1568, 2093, 2637], 0.08, 0.25), S[6] + 3.05)
+put(fx, whoosh(), S[6] + 3.3, 0.5)
+for i in range(9):
+    put(fx, pop(), S[6] + 3.6 + i * 0.08, 0.35)
+put(fx, sparkle(), S[7] + 0.4); put(fx, chime([1047, 1319, 1568, 2093], 0.1, 0.22), S[7] + 1.25)
 
 # ---------- voice ----------
 voice = np.zeros(N)
-for i in range(7):
-    v, vsr = sf.read(f'vo/v{i}.wav')
+VO = ['v0', 'v1', 'v2', 'v3', 'v4', 'v5', 'w1', 'v6']
+for i in range(8):
+    v, vsr = sf.read(f'vo/{VO[i]}.wav')
     n = int(len(v) * sr / vsr)
     v2 = np.interp(np.arange(n) * vsr / sr, np.arange(len(v)), v)
     v2 = v2 / np.abs(v2).max() * 0.8

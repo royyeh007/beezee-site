@@ -62,6 +62,21 @@ html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; backgroun
 .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 720px; background: var(--ink); color: #fff; border-radius: 999px; padding: 16px 30px; font-family: var(--display); font-weight: 600; font-size: 28px; white-space: nowrap; box-shadow: 0 6px 0 #1d140d; }
 .url { position: absolute; left: 0; right: 0; top: 830px; text-align: center; font-weight: 900; font-size: 26px; color: var(--muted); letter-spacing: .02em; }
 .dripTop { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: var(--honey); -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H1200V18C1170%2018%201162%2022%201158%2034C1154%2048%201140%2050%201136%2036C1132%2022%201120%2018%201090%2018C1040%2018%201030%2022%201026%2046C1022%2066%201002%2066%20998%2046C994%2026%20984%2018%20950%2018C900%2018%20880%2020%20876%2028C872%2036%20858%2036%20854%2028C850%2020%20830%2018%20780%2018C730%2018%20716%2022%20712%2040C708%2058%20688%2058%20684%2040C680%2022%20668%2018%20620%2018C560%2018%20548%2020%20544%2030C540%2040%20526%2040%20522%2030C518%2020%20500%2018%20450%2018C400%2018%20388%2022%20384%2052C381%2070%20361%2070%20358%2052C354%2022%20342%2018%20300%2018C250%2018%20236%2020%20232%2032C228%2044%20212%2044%20208%2032C204%2020%20190%2018%20140%2018C100%2018%2088%2022%2084%2042C80%2060%2060%2060%2056%2042C52%2022%2040%2018%200%2018Z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") bottom / 540px 70px repeat-x, linear-gradient(#000, #000) top / 100% 52px no-repeat; }
+/* worlds */
+.wp { position: absolute; left: 50%; top: 215px; width: 330px; height: 710px; margin-left: -165px; border-radius: 48px; overflow: hidden; background: #fff; box-shadow: 0 0 0 12px #1E1A17, 0 40px 80px rgba(58,42,30,.28); }
+.wp img.sc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.wp .wtop { position: absolute; top: 26px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.wp .wplace { background: rgba(255,255,255,.94); border-radius: 999px; padding: 6px 18px; font-family: var(--display); font-weight: 600; font-size: 22px; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+.wp .wweek { font-weight: 800; font-size: 15px; background: rgba(255,255,255,.75); padding: 3px 12px; border-radius: 999px; }
+.wp .wcomb { position: absolute; top: 120px; left: 50%; width: 270px; height: 270px; margin-left: -135px; }
+.wp .wcomb svg { width: 100%; height: 100%; }
+.wp .wmsg { position: absolute; left: 18px; right: 18px; bottom: 24px; text-align: center; background: #fff; border-radius: 22px; padding: 14px; font-family: var(--display); font-weight: 600; font-size: 22px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.wp .wmsg.big { background: var(--honey); }
+.wgrid { position: absolute; left: 75px; right: 75px; top: 235px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.wcard { text-align: center; opacity: 0; }
+.wcard img { width: 100%; aspect-ratio: 140 / 200; object-fit: cover; border-radius: 22px; display: block; box-shadow: 0 10px 22px rgba(58,42,30,.18); background: #fff; }
+.wcard b { display: block; font-family: var(--display); font-weight: 600; font-size: 19px; margin-top: 8px; line-height: 1.1; }
+.cap.c2 { opacity: 0; }
 </style></head>
 <body>
 <!--SPRITE-->
@@ -147,8 +162,20 @@ html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; backgroun
       <div class="app" style="background:#3B86F7"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
     </div>
   </div>
-  <!-- 6 end -->
-  <div class="scene end" id="s6">
+  <!-- 6 worlds -->
+  <div class="scene" id="s6">
+    <div class="cap" id="c6a">Every good day<br><em>grows their world</em></div>
+    <div class="cap c2" id="c6b">128 worlds<br><em>to explore</em></div>
+    <div class="wp" id="wp6">
+      <div id="wsc"></div>
+      <div class="wtop"><span class="wplace" id="wpl">Meadow · Clover</span><span class="wweek" id="wwk">Week 1 of 4</span></div>
+      <div class="wcomb" id="wcb"></div>
+      <div class="wmsg" id="wmsg">Do your tasks to fill a cell</div>
+    </div>
+    <div class="wgrid" id="wgrid"></div>
+  </div>
+  <!-- 7 end -->
+  <div class="scene end" id="s7">
     <svg class="bgcomb" style="left:-40px;top:40px;width:260px;height:160px"><use href="#comb"/></svg>
     <svg class="bgcomb" style="right:-40px;bottom:30px;width:260px;height:160px;transform:scaleX(-1)"><use href="#comb"/></svg>
     <div class="zee endzee" id="z6"><img class="w" src="assets/bee-wings.svg"><img src="assets/bee-body.svg"></div>
@@ -158,8 +185,9 @@ html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; backgroun
     <div class="url" id="url6">getbeezee.app</div>
   </div>
 </div>
+<script src="assets/worlds/worlds.js"></script>
 <script>
-const D = window.D || [3.6, 3.8, 4.4, 3.6, 3.6, 4.8, 5.2];
+const D = window.D || [3.6, 3.8, 4.4, 3.6, 3.6, 4.8, 5.4, 5.2];
 const S = []; { let a = 0; for (const d of D) { S.push(a); a += d; } }
 window.TOTAL = D.reduce((a, b) => a + b, 0);
 const $ = (id) => document.getElementById(id);
@@ -173,6 +201,15 @@ function flap(z, t, sp = 1) { const w = z.querySelector('.w'); if (w) { const s 
 // coins
 const coins = $('coins');
 for (let i = 0; i < 7; i++) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); c.setAttribute('class', 'coin'); c.innerHTML = '<use href="#hex"/>'; coins.appendChild(c); }
+
+// worlds
+const WD = window.BZ_WORLDS;
+$('wsc').innerHTML = WD.demo.slice(0, 4).map((d) => `<img class="sc" src="assets/worlds/s${d.i}.svg">`).join('');
+const pick = [0, 2, 4, 5, 7, 9, 14, 19, 28].map((k) => WD.tour[k]);
+$('wgrid').innerHTML = pick.map((w) => `<div class="wcard"><img src="assets/worlds/s${w.i}.svg"><b>${w.world}</b></div>`).join('');
+let lastComb = '';
+const setComb = (st, f) => { const k = st + ':' + f; if (k !== lastComb) { $('wcb').innerHTML = WD.demo[st].combs[f]; lastComb = k; } };
+window.WT = { fill0: .5, gap: .17, stages: [2.0, 2.4, 2.8], done: 3.05, out: 3.35 };
 
 window.render = function (t) {
   for (let i = 0; i < D.length; i++) {
@@ -244,6 +281,29 @@ const SC = [
     $('tk5').style.transform = `scale(${1 + .05 * Math.sin(p(u, 1.75, 2.1) * Math.PI)})`;
     document.querySelectorAll('#s5 .lk').forEach((l, i) => { const q = p(u, 2.0 + i * .12, 2.3 + i * .12); l.style.opacity = q; l.style.transform = `scale(${q > 0 ? eb(q) : 0})`; });
     document.querySelectorAll('#s5 .zzz i, #s5 .zzz b').forEach((x) => x.style.animation = 'none');
+  },
+  (u, d, t) => { // worlds
+    const T = window.WT;
+    const k = eo(p(u, 0, .5)); const o = p(u, T.out, T.out + .35);
+    $('wp6').style.transform = `translateY(${(1 - k) * 240}px) scale(${1 - .25 * eo(o)})`; $('wp6').style.opacity = 1 - o;
+    $('c6a').style.opacity = 1 - o; $('c6b').style.opacity = p(u, T.out + .1, T.out + .45);
+    $('c6b').style.transform = `translateY(${(1 - eo(p(u, T.out + .1, T.out + .45))) * 20}px)`;
+    let st = 0; T.stages.forEach((a, i) => { if (u >= a) st = i + 1; });
+    const days = st > 0 ? 7 : Math.max(0, Math.min(7, Math.floor((u - T.fill0) / T.gap) + 1));
+    setComb(st, days);
+    document.querySelectorAll('#wsc img').forEach((im, i) => { const a = i === 0 ? -1 : T.stages[i - 1]; const on = i === 0 ? (st === 0 ? 1 : 1 - p(u, T.stages[0], T.stages[0] + .25)) : (st === i ? p(u, a, a + .25) : (st > i ? 1 - p(u, T.stages[i], T.stages[i] + .25) : 0)); im.style.opacity = on; });
+    const names = ['Clover', 'Lavender', 'Rainbow', 'Royal hive'];
+    $('wpl').textContent = 'Meadow · ' + names[st]; $('wwk').textContent = `Week ${st + 1} of 4`;
+    const fullAt = T.fill0 + 6 * T.gap;
+    const msg = $('wmsg');
+    if (u >= T.done) { msg.textContent = 'World complete!'; msg.classList.add('big'); }
+    else if (st > 0) { msg.textContent = 'Something new grew!'; msg.classList.add('big'); }
+    else if (u >= fullAt) { msg.textContent = 'A full comb!'; msg.classList.add('big'); }
+    else { msg.textContent = days ? `${days} honey day${days > 1 ? 's' : ''}` : 'Do your tasks to fill a cell'; msg.classList.remove('big'); }
+    const bump = Math.max(...[fullAt, ...T.stages].map((a) => Math.sin(p(u, a, a + .3) * Math.PI)));
+    $('wcb').style.transform = `scale(${1 + .1 * bump})`;
+    msg.style.transform = `scale(${1 + .06 * Math.sin(p(u, T.done, T.done + .3) * Math.PI)})`;
+    document.querySelectorAll('#wgrid .wcard').forEach((c, i) => { const a = T.out + .25 + i * .08; const q = p(u, a, a + .35); c.style.opacity = q > 0 ? 1 : 0; c.style.transform = `scale(${q > 0 ? eb(q) : 0}) translateY(${Math.sin(u * 2 + i) * 4}px)`; });
   },
   (u, d, t) => { // end
     const z = $('z6'); const k = eb(p(u, 0, .6)); z.style.transform = `scale(${k}) translateY(${Math.sin(u * 2.6) * 10}px) rotate(${Math.sin(u * 2) * 5}deg)`; flap(z, t);

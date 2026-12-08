@@ -1,0 +1,10 @@
+const m=require('./out.js');const fs=require('fs');
+const names=JSON.parse(fs.readFileSync('/mnt/user-data/uploads/beezee/src/i18n/parts/honey.json'));
+const out='/home/claude/beezee-site/public/worlds';fs.mkdirSync(out,{recursive:true});
+const nm=(s)=>({world:names.world[s.key]||s.key,stage:(names.stage[s.key]||{})[s.stage]||s.stage});
+const save=(i)=>{const s=m.scene(i);fs.writeFileSync(`${out}/s${i}.svg`,s.svg);return {i,...nm(s),worldNo:s.worldNo+1}};
+const demo=[0,1,2,3,4].map(i=>({...save(i),combs:[0,1,2,3,4,5,6,7].map(f=>m.comb(i,f,f<7?f:null,'d'+i))}));
+const W=[1,2,3,4,5,7,8,9,10,11,12,13,15,16,17,18,19,20,21,23,24,25,26,27,28,29,30,31,127];
+const tour=W.map(w=>save(w*4+3));
+fs.writeFileSync(`${out}/worlds.js`,'window.BZ_WORLDS='+JSON.stringify({demo,tour})+';');
+console.log(tour.map(t=>t.worldNo+' '+t.world+'/'+t.stage).join(' | '));
