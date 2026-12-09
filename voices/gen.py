@@ -1,4 +1,4 @@
-"""Make the BeeZee ad voiceover with ElevenLabs (eleven_v3, emotion tags).
+"""Make the BeeZee ad voiceover with ElevenLabs (eleven_v3, emotion tags, stability 0.0 = most expressive).
 Usage: ELEVENLABS_API_KEY=... python3 gen.py OUTDIR [VOICE_ID]
 Never prints the key. Standard library only."""
 import json, os, sys, urllib.request
@@ -12,7 +12,7 @@ for code, lines in d['lines'].items():
         fn = os.path.join(out, f'{code}_{i}.mp3')
         if os.path.exists(fn): continue
         body = {'text': f"{d['tags'][i]} {t}", 'model_id': 'eleven_v3', 'language_code': LC[code],
-                'voice_settings': {'stability': 0.5, 'similarity_boost': 0.75}}
+                'voice_settings': {'stability': 0.0, 'similarity_boost': 0.75}}
         req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128',
               data=json.dumps(body).encode(), headers={'xi-api-key': key, 'Content-Type': 'application/json'})
         try:
