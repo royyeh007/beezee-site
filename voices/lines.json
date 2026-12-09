@@ -1,0 +1,114 @@
+{
+ "tags": [
+  "[tired sigh]",
+  "[warm, upbeat]",
+  "[excited]",
+  "[reassuring]",
+  "[cheerful]",
+  "[calm, confident]",
+  "[delighted]",
+  "[warm, upbeat]"
+ ],
+ "slots": [
+  3.6,
+  3.8,
+  4.4,
+  3.6,
+  3.6,
+  4.8,
+  5.4,
+  5.2
+ ],
+ "lines": {
+  "en": [
+   "Screen time fights. Every. Single. Night.",
+   "Meet BeeZee, the screen time app kids earn.",
+   "Your kids finish their chores, and tap, I did it!",
+   "You approve with one tap, from anywhere.",
+   "And the minutes go straight into their honey bank.",
+   "When time's up, the apps lock again. No nagging needed.",
+   "Every good day grows their own little world. A hundred and twenty-eight to explore!",
+   "BeeZee. Chores first, screen time after. Try it free."
+  ],
+  "es": [
+   "Peleas por la pantalla. Todas. Las. Noches.",
+   "Conoce BeeZee, el tiempo en pantalla que los niños se ganan.",
+   "Tus hijos terminan sus quehaceres y tocan: ¡ya lo hice!",
+   "Tú apruebas con un toque, desde donde estés.",
+   "Y los minutos van directo a su banco de miel.",
+   "Cuando se acaba el tiempo, las apps se bloquean otra vez. Sin regaños.",
+   "Cada buen día hace crecer su mundito. ¡Ciento veintiocho por explorar!",
+   "BeeZee. Primero los quehaceres, después la pantalla. Pruébala gratis."
+  ],
+  "fr": [
+   "Les disputes d’écran. Chaque. Fichu. Soir.",
+   "Voici BeeZee, le temps d’écran qui se gagne.",
+   "Vos enfants finissent leurs tâches, et touchent : c’est fait !",
+   "Vous validez d’un geste, où que vous soyez.",
+   "Et les minutes filent droit dans leur tirelire de miel.",
+   "Quand le temps est écoulé, les applis se bloquent. Pas besoin de râler.",
+   "Chaque bonne journée fait grandir leur petit monde. Cent vingt-huit à explorer !",
+   "BeeZee. D’abord les tâches, le temps d’écran après. Essayez gratuitement."
+  ],
+  "hi": [
+   "स्क्रीन टाइम पर झगड़े। हर। एक। रात।",
+   "मिलिए BeeZee से, वह स्क्रीन टाइम ऐप जो बच्चे कमाते हैं।",
+   "आपके बच्चे काम पूरे करते हैं, और टैप करते हैं, मैंने कर लिया!",
+   "आप कहीं से भी, एक टैप में मंज़ूर करते हैं।",
+   "और मिनट सीधे उनके शहद के बैंक में पहुँच जाते हैं।",
+   "समय पूरा होते ही ऐप फिर लॉक हो जाते हैं। टोकने की ज़रूरत नहीं।",
+   "हर अच्छा दिन उनकी अपनी छोटी-सी दुनिया बढ़ाता है। घूमने के लिए एक सौ अट्ठाईस!",
+   "BeeZee. पहले काम, स्क्रीन टाइम बाद में। मुफ़्त आज़माएँ।"
+  ],
+  "ja": [
+   "スクリーンタイムでもめる。今日も。明日も。毎晩。",
+   "ご紹介します、BeeZee。子どもが稼ぐスクリーンタイムアプリ。",
+   "お手伝いが終わったら、できた！をタップ。",
+   "ワンタップで承認。どこからでも。",
+   "貯まった時間は、すぐにはちみつ貯金へ。",
+   "時間がきたら、アプリはまたロック。小言はいりません。",
+   "いい一日ごとに、お子さまだけの世界が育ちます。探検できる世界は、百二十八！",
+   "BeeZee。まずお手伝い、スクリーンタイムはそのあと。無料でお試し。"
+  ],
+  "ko": [
+   "스크린 타임 때문에 다퉈요. 오늘도. 내일도. 매일 밤.",
+   "BeeZee를 만나 보세요. 아이가 직접 버는 스크린 타임 앱.",
+   "아이가 할 일을 마치고, 다 했어요, 하고 눌러요.",
+   "부모는 한 번 눌러 승인해요. 어디서든요.",
+   "그러면 시간이 바로 꿀 저금통에 쌓여요.",
+   "시간이 끝나면 앱은 다시 잠겨요. 잔소리는 필요 없어요.",
+   "좋은 하루마다 아이만의 세계가 자라요. 탐험할 세계는 백이십팔 개!",
+   "BeeZee. 할 일 먼저, 스크린 타임은 그다음. 무료로 써 보세요."
+  ],
+  "ru": [
+   "Споры об экранном времени. Каждый. Божий. Вечер.",
+   "Знакомьтесь, BeeZee: экранное время, которое дети зарабатывают.",
+   "Ребёнок делает дела и нажимает: готово!",
+   "Вы одобряете одним касанием, откуда угодно.",
+   "И минуты сразу попадают в медовую копилку.",
+   "Время вышло, и приложения снова закрыты. Уговаривать не нужно.",
+   "Каждый хороший день растит их мир. Сто двадцать восемь впереди!",
+   "BeeZee. Сначала дела, потом экранное время. Попробуйте бесплатно."
+  ],
+  "zh-Hans": [
+   "屏幕时间之争，夜夜上演。",
+   "认识 BeeZee，孩子自己赚屏幕时间的应用。",
+   "孩子做完家务，点一下，我做完了！",
+   "你在哪都能一键通过。",
+   "分钟直接存进他们的蜂蜜罐。",
+   "时间到了，应用自动上锁，不用再唠叨。",
+   "每个好日子，都让他们的小世界长大。一百二十八个世界等你探索！",
+   "BeeZee。先做家务，再玩屏幕。免费试用。"
+  ],
+  "zh-Hant": [
+   "螢幕時間之爭，夜夜上演。",
+   "認識 BeeZee，孩子自己賺螢幕時間的 App。",
+   "孩子做完家事，輕點一下，我做到了！",
+   "你在哪裡都能一鍵核准。",
+   "分鐘直接存進他們的蜂蜜存錢筒。",
+   "時間到了，App 自動上鎖，不用再碎念。",
+   "每個好日子，都讓他們的小世界長大。一百二十八個世界等你探索！",
+   "BeeZee。先做家事，再玩螢幕。免費試用。"
+  ]
+ }
+}
