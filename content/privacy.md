@@ -59,7 +59,7 @@ consent, we delete it.
 
 | Information | Whose | Why we keep it |
 | --- | --- | --- |
-| Email address (or the private relay address from Sign in with Apple) | Parent | To sign you in and contact you about your account |
+| Email address (or the private relay address from Sign in with Apple, or the address, name and profile picture link from your Google account if you sign in with Google) | Parent | To sign you in and contact you about your account |
 | Family name and time zone | Family | To show your family and work out "today" for tasks |
 | Child's first name or nickname, and whether little-kid mode is on | Child | To show each child their own tasks and minutes |
 | Tasks, rules, quiet-time hours, streaks, and the minutes earned and spent | Family | This is how BeeZee works |
@@ -101,7 +101,7 @@ it:
 | Supabase, Inc. | Hosts our database, sign-in and file storage | United States (Ohio) |
 | RevenueCat, Inc. | Manages subscription status. Receives a random family identifier and the purchase history, never names or email addresses | United States |
 | Apple (Apple Push Notification service, Sign in with Apple, App Store) | Delivers notifications to iPhones; optional sign-in; payments | Global |
-| Google (Firebase Cloud Messaging, Google Play) | Delivers notifications to Android phones; payments | Global |
+| Google (Firebase Cloud Messaging, Sign in with Google, Google Play) | Delivers notifications to Android phones; optional sign-in; payments | Global |
 | [Email provider, e.g. Resend or Postmark] | Sends sign-in codes to parents | [REGION] |
 
 We may also disclose information if the law requires it, to protect the
