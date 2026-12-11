@@ -393,3 +393,7 @@ video::cue { opacity: 0; }
 .tut b { font-family: var(--display); font-weight: 600; font-size: 22px; margin-top: 12px; }
 .tut small { color: var(--muted); font-weight: 800; }
 @media (max-width: 560px) { .tutorials { padding-top: 48px; } .tut { width: calc(50% - 11px); } .tut-grid { gap: 22px 14px; } }
+
+/* family-sharing.html?app=1: opened from the app, nothing to tap away to */
+.in-app header.top nav, .in-app footer, .in-app .app-hide { display: none; }
+.in-app header.top .brand { pointer-events: none; }

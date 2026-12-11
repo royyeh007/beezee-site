@@ -88,6 +88,7 @@ def page(title: str, body: str, description: str, home: bool = False, code: str 
     detect = DETECT if (home and code == "en") else ""
     home_href = href("index", suffix)
     support_href = href("support", suffix)
+    fs_href = href("family-sharing", suffix)
     return f"""<!DOCTYPE html>
 <html lang="{lang_attr}">
 <head>
@@ -103,13 +104,13 @@ def page(title: str, body: str, description: str, home: bool = False, code: str 
 <link rel="icon" href="bee.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-{script}
+{APP_MODE if name == "family-sharing" else ""}{script}
 </head>
 <body class="{'home' if home else 'doc'}">
 {sprite.replace('</svg>', HEX_SYMBOL + '</svg>', 1)}
 <header class="top">
   <a class="brand" href="{home_href}"><span class="zee logo"><img class="w" src="bee-wings.svg" alt=""><img src="bee-body.svg" alt=""></span>BeeZee</a>
-  <nav><a href="{home_href}#how">How it works</a><a href="{home_href}#pricing">Pricing</a><a href="{support_href}">Help</a>{switcher(name, code) if name else ""}</nav>
+  <nav><a href="{home_href}#how">How it works</a><a href="{home_href}#pricing">Pricing</a><a href="{fs_href}">Family Sharing</a><a href="{support_href}">Help</a>{switcher(name, code) if name else ""}</nav>
 </header>
 <main>
 {body}
@@ -117,7 +118,7 @@ def page(title: str, body: str, description: str, home: bool = False, code: str 
 <footer>
   <div class="f-in">
     <a class="brand small" href="{home_href}"><img src="bee.svg" alt="" width="28" height="28">BeeZee</a>
-    <p class="f-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="{support_href}">Help</a><a href="delete-account.html">Delete account</a></p>
+    <p class="f-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="{fs_href}">Family Sharing</a><a href="{support_href}">Help</a><a href="delete-account.html">Delete account</a></p>
     <p>Questions? <a href="mailto:{html.escape(email)}">{html.escape(email)}</a></p>
     <p class="made">Made with honey for families everywhere.</p>
   </div>
@@ -125,6 +126,11 @@ def page(title: str, body: str, description: str, home: bool = False, code: str 
 </body>
 </html>
 """
+
+
+# Opened from the app with ?app=1 (on the child's phone, behind the parent PIN):
+# no way to browse anywhere else from there (C2), so every link is removed.
+APP_MODE = """<script>if(/[?&]app=1/.test(location.search)){document.documentElement.className+=' in-app';document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('header.top nav, footer, .app-hide').forEach(function(e){e.remove()});document.querySelectorAll('a').forEach(function(a){a.removeAttribute('href')})})}</script>"""
 
 
 def hexpts(cx, cy, r):
@@ -161,7 +167,7 @@ def simple_pages() -> None:
     for code, suffix, *_ in i18n.LANGS:
         table = i18n.load(code) if code != "en" else {}
         miss = set()
-        for name in ("index", "support"):
+        for name in ("index", "support", "family-sharing"):
             src = fill((ROOT / "content" / f"{name}.html").read_text())
             if APP_STORE_URL:
                 src = src.replace("<!--APPSTORE-->", f'<a class="store" href="{html.escape(APP_STORE_URL)}"><span><small>Download on the</small>App Store</span></a>')
@@ -181,7 +187,7 @@ def simple_pages() -> None:
                 out = out.replace('src="beezee-ad.mp4?v=3"', f'src="beezee-ad-{code}.mp4?v=3"').replace('poster="beezee-ad-poster.jpg"', f'poster="beezee-ad-{code}-poster.jpg"')
             # point in-page links at this language's pages
             if suffix:
-                out = out.replace('href="index.html', f'href="{href("index", suffix)}').replace('href="support.html"', f'href="{href("support", suffix)}"')
+                out = out.replace('href="index.html', f'href="{href("index", suffix)}').replace('href="support.html"', f'href="{href("support", suffix)}"').replace('href="family-sharing.html"', f'href="{href("family-sharing", suffix)}"')
             (OUT / href(name, suffix)).write_text(out)
         miss = {m for m in miss if m.isascii() and '@' not in m}
         if miss:
