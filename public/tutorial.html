@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>BeeZee tutorial</title>
+<link rel="icon" href="bee.svg">
+<link rel="stylesheet" href="style.css">
+<!-- Opened from the app's "Watch the tutorial" button: tutorial.html?for=kids|parents&lang=<code>.
+     It must have no links at all: on a locked child's phone, the in-app browser
+     must not lead anywhere else. Made by ../tutorial/ (see its README). -->
+<style>
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px 16px calc(24px + env(safe-area-inset-bottom)); min-height: 100%; box-sizing: border-box; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .head img { width: 56px; height: 56px; }
+  h1 { font-size: clamp(28px, 7vw, 40px); margin: 0; text-align: center; }
+  video { width: min(100%, 420px); max-height: 78vh; aspect-ratio: 9 / 16; border-radius: 28px; background: var(--bg); box-shadow: 0 30px 60px rgba(58,42,30,.25); object-fit: contain; }
+</style>
+</head>
+<body>
+  <div class="head"><img src="bee.svg" alt=""><h1 id="title">How BeeZee works</h1></div>
+  <video id="v" controls playsinline preload="metadata"></video>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var who = q.get('for') === 'parents' ? 'parents' : 'kids';
+  var lang = q.get('lang') || 'en';
+  // Languages that have their own video so far; the rest get English.
+  var VIDEOS = { kids: [], parents: [] };
+  var TITLES = {
+    kids: { en: 'How BeeZee works', es: 'Cómo funciona BeeZee', fr: 'Comment marche BeeZee', hi: 'BeeZee कैसे काम करता है', ja: 'BeeZeeの使い方', ko: 'BeeZee 사용법', ru: 'Как работает BeeZee', 'zh-Hans': 'BeeZee 怎么用', 'zh-Hant': 'BeeZee 怎麼用' },
+    parents: { en: 'Setting up BeeZee', es: 'Cómo configurar BeeZee', fr: 'Configurer BeeZee', hi: 'BeeZee सेट करना', ja: 'BeeZeeの設定', ko: 'BeeZee 설정하기', ru: 'Как настроить BeeZee', 'zh-Hans': '设置 BeeZee', 'zh-Hant': '設定 BeeZee' }
+  };
+  var own = VIDEOS[who].indexOf(lang) >= 0;
+  var base = 'beezee-tutorial-' + who + (own ? '-' + lang : '');
+  var v = document.getElementById('v');
+  v.poster = base + '-poster.jpg';
+  v.src = base + '.mp4?v=1';
+  var title = TITLES[who][lang] || TITLES[who].en;
+  document.getElementById('title').textContent = title;
+  document.title = title;
+  if (TITLES[who][lang]) document.documentElement.lang = lang;
+  v.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

@@ -52,6 +52,7 @@ html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; backgroun
 .bigticket .t-value .u { font-size: 38px; }
 .bigticket .t-cap { font-size: 22px; }
 .bigticket .comb { width: 150px; height: 90px; }
+.ticket { transition: none !important; }
 .coin { position: absolute; width: 46px; height: 46px; color: var(--honey); filter: drop-shadow(0 4px 0 var(--honey-edge)); opacity: 0; }
 .applist { position: absolute; left: 60px; right: 60px; top: 720px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .app { position: relative; aspect-ratio: 1; border-radius: 26px; }
@@ -399,7 +400,7 @@ const SCENES = {
     (u, d, t) => { intro('k0', u, t); pop($('k0b'), u, 1.0); $('k0b').style.transform += ` rotate(${-3 + Math.sin(u * 6) * 2}deg)`; },
     (u) => {
       phoneIn($('k1p'), u);
-      const tapAt = 1.5; finger($('k1f'), u, 393, 458, .7, tapAt);
+      const tapAt = 1.5; finger($('k1f'), u, 342, 400, .7, tapAt);
       const done = u > tapAt + .12; $('k1b').style.display = done ? 'none' : ''; $('k1d').style.display = done ? '' : 'none';
       $('k1d').style.transform = `scale(${done ? eb(p(u, tapAt + .12, tapAt + .45)) : 0})`;
       const pl = p(u, tapAt + .2, tapAt + 1.4); const P = $('k1pl'); P.style.left = '250px'; P.style.top = (440 - 90 * eo(pl)) + 'px'; P.style.opacity = pl > 0 ? (pl < .7 ? 1 : 1 - (pl - .7) / .3) : 0;
@@ -426,7 +427,8 @@ const SCENES = {
       const left = 45 * 60 - Math.floor(Math.max(0, u - tapAt) * 1.0);
       $('k3n').textContent = on ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : '45';
       $('k3u').style.display = on ? 'none' : '';
-      $('k3c').textContent = on ? 'Your apps are open. Have fun!' : 'Ready when you are';
+      $('k3c').textContent = on ? 'Apps are open!' : 'Ready when you are';
+      $('k3n').parentElement.style.fontSize = on ? '84px' : '';
       $('k3tk').style.transform = `scale(${1 + .05 * Math.sin(p(u, tapAt + .1, tapAt + .45) * Math.PI)})`;
       flap($('k3z'), t, on ? 1.4 : 1); $('k3z').style.transform = `translateY(${Math.sin(u * (on ? 6 : 3)) * (on ? 9 : 5)}px)`;
       $('k3apps').style.transform = `translateY(${-140 * eo(p(u, tapAt + .5, tapAt + 1.0))}px)`;
@@ -470,7 +472,6 @@ const SCENES = {
       $('p1cnt').textContent = cnt;
       const tapAt = 3.0; finger($('p1f'), u, 235, 905, 2.4, tapAt, 40, -60);
       $('p1btn').style.transform = `scale(${u > tapAt && u < tapAt + .22 ? .95 : 1})`;
-      $('p1p').style.transform += ` translateX(${-600 * eo(p(u, 3.5, 4.2))}px)`;
     },
     (u) => {
       $('p2a').style.transform = `translateY(${(1 - eo(p(u, 0, .6))) * 200}px)`;
