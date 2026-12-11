@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; background: var(--bg); }
+#stage { position: relative; width: 540px; height: 960px; overflow: hidden; background: var(--bg); }
+.scene { position: absolute; inset: 0; opacity: 0; display: none; }
+.bgcomb { position: absolute; color: var(--honey); opacity: .18; }
+.cap { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1.1; color: var(--ink); }
+.cap em { font-style: normal; background: linear-gradient(transparent 58%, var(--honey) 58%); padding: 0 4px; }
+.cap .n { display: inline-flex; width: 54px; height: 54px; border-radius: 50%; background: var(--honey); box-shadow: 0 4px 0 var(--honey-edge); align-items: center; justify-content: center; font-size: 32px; margin-right: 10px; vertical-align: 4px; }
+.zee .w { animation: none; }
+.zee { animation: none !important; }
+.dripTop { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: var(--honey); -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H1200V18C1170%2018%201162%2022%201158%2034C1154%2048%201140%2050%201136%2036C1132%2022%201120%2018%201090%2018C1040%2018%201030%2022%201026%2046C1022%2066%201002%2066%20998%2046C994%2026%20984%2018%20950%2018C900%2018%20880%2020%20876%2028C872%2036%20858%2036%20854%2028C850%2020%20830%2018%20780%2018C730%2018%20716%2022%20712%2040C708%2058%20688%2058%20684%2040C680%2022%20668%2018%20620%2018C560%2018%20548%2020%20544%2030C540%2040%20526%2040%20522%2030C518%2020%20500%2018%20450%2018C400%2018%20388%2022%20384%2052C381%2070%20361%2070%20358%2052C354%2022%20342%2018%20300%2018C250%2018%20236%2020%20232%2032C228%2044%20212%2044%20208%2032C204%2020%20190%2018%20140%2018C100%2018%2088%2022%2084%2042C80%2060%2060%2060%2056%2042C52%2022%2040%2018%200%2018Z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") bottom / 540px 70px repeat-x, linear-gradient(#000, #000) top / 100% 52px no-repeat; }
+/* intro */
+.title { position: absolute; left: 20px; right: 20px; top: 540px; text-align: center; font-family: var(--display); font-weight: 600; font-size: 72px; line-height: 1.02; }
+.forpill { position: absolute; left: 50%; top: 720px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 999px; padding: 12px 30px; font-family: var(--display); font-weight: 600; font-size: 30px; white-space: nowrap; box-shadow: 0 6px 0 #1d140d; }
+.subtag { position: absolute; left: 0; right: 0; top: 810px; text-align: center; font-size: 28px; font-weight: 800; color: var(--muted); }
+.bub { position: absolute; background: #fff; border-radius: 26px; padding: 14px 22px; font-family: var(--display); font-weight: 600; font-size: 32px; box-shadow: 0 14px 30px rgba(58,42,30,.15); white-space: nowrap; }
+.bub::after { content: ""; position: absolute; bottom: -12px; left: 30px; width: 26px; height: 26px; background: #fff; transform: rotate(45deg); border-radius: 4px; }
+/* phones */
+.bp { position: absolute; left: 50%; top: 190px; width: 400px; height: 820px; margin-left: -200px; background: #1E1A17; border-radius: 62px; padding: 14px; box-shadow: 0 40px 80px rgba(58,42,30,.28), inset 0 0 0 2px #3a332e; }
+.bp .screen { border-radius: 50px; font-size: 18px; padding: 16px 22px; position: relative; }
+.bp .status { font-size: 16px; }
+.bp .hi { font-size: 32px; }
+.bp .avatar { width: 44px; height: 44px; font-size: 20px; }
+.bp .task { padding: 14px; border-radius: 22px; margin-bottom: 12px; }
+.bp .task .tt { font-size: 19px; } .bp .task small { font-size: 15px; }
+.bp .pic { width: 54px; height: 54px; border-radius: 17px; } .bp .pic svg { width: 30px; height: 30px; }
+.bp .mini { font-size: 16px !important; padding: 8px 12px !important; border-radius: 12px !important; }
+.bp .done { width: 38px !important; height: 38px !important; } .bp .done svg { width: 20px !important; height: 20px !important; }
+.bp .sec { font-size: 22px; }
+.circ { width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--line); flex: none; display: inline-flex; align-items: center; justify-content: center; }
+.circ svg { width: 20px; height: 20px; color: #fff; opacity: 0; }
+.circ.on { background: var(--good); border-color: var(--good); } .circ.on svg { opacity: 1; }
+.finger { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: rgba(58,42,30,.22); border: 4px solid rgba(255,255,255,.8); opacity: 0; z-index: 5; }
+.plus { position: absolute; font-family: var(--display); font-weight: 600; font-size: 40px; color: var(--good); opacity: 0; }
+.banner { position: absolute; left: 70px; right: 70px; top: 236px; display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.97); border-radius: 26px; padding: 16px; box-shadow: 0 16px 36px rgba(58,42,30,.18); font-size: 17px; line-height: 1.3; }
+.banner .n-icon { width: 48px; height: 48px; border-radius: 12px; } .banner .n-icon img { width: 38px; height: 38px; }
+.pbtn { display: flex; gap: 10px; margin-top: 10px; }
+.pbtn .btn { flex: 1; font-size: 20px; padding: 14px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+.pbtn .btn svg { width: 18px; height: 18px; flex: none; }
+.parentcard { background: #fff; border-radius: 24px; padding: 18px; box-shadow: var(--shadow); margin-top: 18px; }
+.parentcard .row { display: flex; gap: 12px; align-items: center; font-size: 19px; line-height: 1.3; }
+.parentcard small { color: var(--muted); font-weight: 700; }
+.toast { position: absolute; left: 60px; right: 60px; bottom: 120px; background: var(--ink); color: #fff; border-radius: 20px; padding: 16px 18px; font-weight: 800; font-size: 19px; text-align: center; opacity: 0; }
+/* ticket */
+.bigticket { position: absolute; left: 40px; right: 40px; top: 360px; }
+.bigticket .ticket-top { padding: 34px 30px; gap: 22px; }
+.bigticket .t-label { font-size: 16px; }
+.bigticket .t-value { font-size: 110px; }
+.bigticket .t-value .u { font-size: 38px; }
+.bigticket .t-cap { font-size: 22px; }
+.bigticket .comb { width: 150px; height: 90px; }
+.coin { position: absolute; width: 46px; height: 46px; color: var(--honey); filter: drop-shadow(0 4px 0 var(--honey-edge)); opacity: 0; }
+.applist { position: absolute; left: 60px; right: 60px; top: 720px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.app { position: relative; aspect-ratio: 1; border-radius: 26px; }
+.app .lk { position: absolute; inset: 0; border-radius: 26px; background: rgba(46,43,107,.82); color: var(--moon); display: flex; align-items: center; justify-content: center; opacity: 0; }
+.app .lk svg { width: 40px; height: 40px; }
+.chip { position: absolute; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; background: #fff; border-radius: 999px; padding: 12px 22px; font-weight: 800; font-size: 22px; box-shadow: var(--shadow); white-space: nowrap; opacity: 0; }
+.chip .ok { width: 32px; height: 32px; border-radius: 50%; background: var(--good); color: #fff; display: inline-flex; align-items: center; justify-content: center; } .chip .ok svg { width: 18px; height: 18px; }
+.bigbtn { position: absolute; left: 70px; right: 70px; top: 560px; display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--honey); border-radius: 24px; box-shadow: 0 8px 0 var(--honey-edge); padding: 24px; font-family: var(--display); font-weight: 600; font-size: 34px; }
+.bigbtn svg { width: 30px; height: 30px; }
+/* worlds */
+.wp { position: absolute; left: 50%; top: 215px; width: 330px; height: 710px; margin-left: -165px; border-radius: 48px; overflow: hidden; background: #fff; box-shadow: 0 0 0 12px #1E1A17, 0 40px 80px rgba(58,42,30,.28); }
+.wp img.sc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.wp .wtop { position: absolute; top: 26px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.wp .wplace { background: rgba(255,255,255,.94); border-radius: 999px; padding: 6px 18px; font-family: var(--display); font-weight: 600; font-size: 22px; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+.wp .wweek { font-weight: 800; font-size: 15px; background: rgba(255,255,255,.75); padding: 3px 12px; border-radius: 999px; }
+.wp .wcomb { position: absolute; top: 120px; left: 50%; width: 270px; height: 270px; margin-left: -135px; }
+.wp .wcomb svg { width: 100%; height: 100%; }
+.wp .wmsg { position: absolute; left: 18px; right: 18px; bottom: 24px; text-align: center; background: #fff; border-radius: 22px; padding: 14px; font-family: var(--display); font-weight: 600; font-size: 22px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.wp .wmsg.big { background: var(--honey); }
+.wgrid { position: absolute; left: 75px; right: 75px; top: 235px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.wcard { text-align: center; opacity: 0; }
+.wcard img { width: 100%; aspect-ratio: 140 / 200; object-fit: cover; border-radius: 22px; display: block; box-shadow: 0 10px 22px rgba(58,42,30,.18); background: #fff; }
+.wcard b { display: block; font-family: var(--display); font-weight: 600; font-size: 19px; margin-top: 8px; line-height: 1.1; }
+.cap.c2 { opacity: 0; }
+/* parent setup screens */
+.h1s { font-family: var(--display); font-weight: 600; font-size: 34px; margin: 18px 4px 6px; line-height: 1.1; }
+.subs { color: var(--muted); font-weight: 700; font-size: 18px; margin: 0 4px 18px; line-height: 1.35; }
+.lbl { font-weight: 900; font-size: 15px; color: var(--muted); margin: 0 4px 8px; }
+.field { background: #fff; border: 3px solid var(--honey); border-radius: 18px; padding: 14px 18px; font-weight: 800; font-size: 24px; height: 62px; display: flex; align-items: center; }
+.caret { display: inline-block; width: 3px; height: 28px; background: var(--ink); margin-left: 2px; }
+.srow { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 20px; padding: 12px 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+.srow .tt { flex: 1; font-weight: 800; font-size: 18px; line-height: 1.25; } .srow small { display: block; color: var(--muted); font-weight: 700; font-size: 14px; }
+.srow .pic { width: 46px; height: 46px; border-radius: 15px; } .srow .pic svg { width: 26px; height: 26px; }
+.bottombtn { position: absolute; left: 22px; right: 22px; bottom: 26px; font-size: 22px !important; padding: 18px !important; border-radius: 18px !important; }
+.qr { width: 220px; height: 220px; margin: 0 auto; display: block; background: #fff; border-radius: 20px; padding: 14px; box-shadow: var(--shadow); }
+.code { text-align: center; font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: .12em; margin-top: 10px; }
+.sp { position: absolute; background: #1E1A17; border-radius: 44px; padding: 10px; box-shadow: 0 30px 60px rgba(58,42,30,.28), inset 0 0 0 2px #3a332e; }
+.sp .screen { border-radius: 36px; padding: 12px 14px; position: relative; overflow: hidden; }
+.cam { position: absolute; inset: 0; background: #39404a; border-radius: 36px; overflow: hidden; }
+.cam .br { position: absolute; width: 150px; height: 150px; left: 50%; top: 50%; margin: -75px 0 0 -75px; }
+.cam .br i { position: absolute; width: 36px; height: 36px; border: 6px solid #FFC83D; }
+.cam .br i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 12px 0 0 0; }
+.cam .br i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 12px 0 0; }
+.cam .br i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 12px; }
+.cam .br i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 12px 0; }
+.cam .seen { position: absolute; width: 130px; height: 130px; left: 50%; top: 50%; margin: -65px 0 0 -65px; background: #fff; border-radius: 10px; padding: 8px; }
+.cam .scan { position: absolute; left: 30px; right: 30px; height: 4px; background: #FFC83D; box-shadow: 0 0 14px #FFC83D; }
+.joined { position: absolute; inset: 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; opacity: 0; font-family: var(--display); font-weight: 600; font-size: 26px; text-align: center; }
+.bigok { width: 84px; height: 84px; border-radius: 50%; background: var(--good); color: #fff; display: inline-flex; align-items: center; justify-content: center; } .bigok svg { width: 46px; height: 46px; }
+.linked { position: absolute; left: 14px; right: 14px; bottom: 18px; background: var(--good); color: #fff; border-radius: 18px; padding: 12px; text-align: center; font-family: var(--display); font-weight: 600; font-size: 22px; opacity: 0; }
+.allok { margin-top: 16px; display: flex; gap: 10px; align-items: center; justify-content: center; background: #E3F6EA; color: var(--good-edge); border-radius: 18px; padding: 14px; font-family: var(--display); font-weight: 600; font-size: 22px; opacity: 0; }
+.dots { display: inline-flex; gap: 6px; } .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); display: inline-block; }
+.dots i.f { background: var(--ink); }
+.kidcard { position: absolute; left: 40px; right: 40px; top: 330px; background: #fff; border-radius: 30px; padding: 26px; box-shadow: 0 20px 50px rgba(58,42,30,.16); opacity: 0; }
+.kidcard .row { display: flex; align-items: center; gap: 16px; }
+.kidcard .avatar { width: 64px; height: 64px; font-size: 30px; }
+.kidcard .nm { font-family: var(--display); font-weight: 600; font-size: 34px; line-height: 1; }
+.kidcard .st { color: var(--muted); font-weight: 800; font-size: 19px; margin-top: 6px; }
+.kidcard .mins { margin-left: auto; text-align: right; font-family: var(--display); font-weight: 600; font-size: 54px; line-height: .9; } .kidcard .mins small { display: block; font-size: 15px; color: var(--muted); font-family: var(--text); font-weight: 900; letter-spacing: .08em; }
+.kidcard .pbtn .btn { font-size: 24px; padding: 18px; }
+.kidcard .pbtn .btn svg { width: 24px; height: 24px; }
+/* end */
+.endzee { position: absolute; left: 50%; top: 250px; width: 220px; height: 220px; margin-left: -110px; }
+.end .wordmark { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-family: var(--display); font-weight: 600; font-size: 96px; }
+.end .tag2 { position: absolute; left: 0; right: 0; top: 620px; text-align: center; font-family: var(--display); font-weight: 600; font-size: 38px; }
+.url { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font-weight: 900; font-size: 26px; color: var(--muted); letter-spacing: .02em; }
+</style></head>
+<body>
+<!--SPRITE-->
+<svg style="display:none"><symbol id="hex" viewBox="0 0 100 100"><path d="M50 4 90 27v46L50 96 10 73V27z"/></symbol><symbol id="i-key" viewBox="0 0 512 512"><path d="M218.1 167.2a96 96 0 1 0-45.3 45.3L288 327.8V384h56v56h56v40h64v-88L218.1 167.2zM120 144a24 24 0 1 1 24-24 24 24 0 0 1-24 24z"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h2v2h-2zm2-3h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"/></symbol></svg>
+<div id="stage">
+
+<!-- ================= KIDS ================= -->
+<div class="scene" id="k0">
+  <div class="dripTop" id="k0drip"></div>
+  <div class="zee" id="k0z" style="position:absolute;width:240px;height:240px"><img class="w" src="assets/bee-wings.svg"><img src="assets/bee-body.svg"></div>
+  <div class="bub" id="k0b" style="left:300px;top:190px">Hi! I'm Zee!</div>
+  <div class="title" id="k0t">How BeeZee<br>works</div>
+  <div class="forpill" id="k0p">for kids</div>
+</div>
+<div class="scene" id="k1">
+  <div class="cap">Do a task, then<br>tap <em>I did it!</em></div>
+  <div class="bp" id="k1p" style="top:230px"><div class="screen">
+    <div class="status"><span>4:05</span><span class="notch"></span><span class="bars"></span></div>
+    <div class="app-top"><span class="hi">Hi, Mia!</span><span class="avatar coral">M</span></div>
+    <div class="sec">Today</div>
+    <div class="task" id="k1t"><span class="pic teal"><svg><use href="#i-paw"/></svg></span><span class="tt">Feed Biscuit<small>+10 min</small></span><span class="mini" id="k1b">I did it!</span><span class="done" id="k1d" style="display:none"><svg><use href="#i-checkmark"/></svg></span></div>
+    <div class="task"><span class="pic sky"><svg><use href="#i-book"/></svg></span><span class="tt">Reading, 20 min<small>+15 min</small></span><span class="mini">I did it!</span></div>
+    <div class="task"><span class="pic grape"><svg><use href="#i-bed"/></svg></span><span class="tt">Make your bed<small>+5 min</small></span><span class="mini">I did it!</span></div>
+    <div class="task"><span class="pic pink"><svg><use href="#i-brush"/></svg></span><span class="tt">Brush teeth<small>+5 min</small></span><span class="mini">I did it!</span></div>
+  </div></div>
+  <div class="finger" id="k1f"></div>
+  <div class="plus" id="k1pl">+10 min</div>
+</div>
+<div class="scene" id="k2">
+  <div class="cap">Minutes go in<br><em>the honey bank</em></div>
+  <div class="chip" id="k2c" style="top:250px"><span class="ok"><svg><use href="#i-checkmark"/></svg></span>A grown-up checked it</div>
+  <div class="bigticket"><div class="ticket" id="k2tk">
+    <svg class="comb"><use href="#comb"/></svg>
+    <div class="ticket-top">
+      <div class="zee lg" id="k2z" style="width:150px;height:150px"><img class="w" src="assets/bee-wings.svg"><img src="assets/bee-body.svg"></div>
+      <div><div class="t-label">In my bank</div><div class="t-value"><span id="k2n">35</span><span class="u">min</span></div></div>
+    </div>
+  </div></div>
+  <div class="coinbox" id="k2coins"></div>
+</div>
+<div class="scene" id="k3">
+  <div class="cap">Ready? Tap<br><em>Use my minutes</em></div>
+  <div class="bigticket" style="top:260px"><div class="ticket" id="k3tk">
+    <svg class="comb"><use href="#comb"/></svg>
+    <div class="ticket-top">
+      <div class="zee lg" id="k3z" style="width:150px;height:150px"><img class="w" src="assets/bee-wings.svg"><img src="assets/bee-body.svg"></div>
+      <div><div class="t-label" id="k3l">In my bank</div><div class="t-value"><span id="k3n">45</span><span class="u" id="k3u">min</span></div><div class="t-cap" id="k3c">Ready when you are</div></div>
+    </div>
+  </div></div>
+  <div class="bigbtn" id="k3btn"><svg><use href="#i-play"/></svg>Use my minutes</div>
+  <div class="applist" id="k3apps">
+    <div class="app" style="background:#FF5A5F"><div class="lk" style="opacity:1"><svg><use href="#i-lock-closed"/></svg></div></div>
+    <div class="app" style="background:#7C5CE6"><div class="lk" style="opacity:1"><svg><use href="#i-lock-closed"/></svg></div></div>
+    <div class="app" style="background:#14A89A"><div class="lk" style="opacity:1"><svg><use href="#i-lock-closed"/></svg></div></div>
+    <div class="app" style="background:#3B86F7"><div class="lk" style="opacity:1"><svg><use href="#i-lock-closed"/></svg></div></div>
+  </div>
+  <div class="finger" id="k3f"></div>
+</div>
+<div class="scene" id="k4">
+  <div class="cap">Time's up?<br><em>Apps go to sleep</em></div>
+  <div class="bigticket"><div class="ticket" id="k4tk">
+    <svg class="comb"><use href="#comb"/></svg>
+    <div class="ticket-top">
+      <div class="zee lg" id="k4z" style="width:150px;height:150px">
+        <img class="w awake-only" src="assets/bee-wings.svg"><img class="awake-only" src="assets/bee-body.svg">
+        <img class="asleep-only" src="assets/bee-sleepy.svg">
+        <span class="zzz asleep-only" style="font-size:30px;right:-24px">z<i style="font-size:36px">z</i><b style="font-size:44px">z</b></span>
+      </div>
+      <div><div class="t-label"><span class="awake-only">Time left</span><span class="asleep-only">Apps are asleep</span></div>
+      <div class="t-value"><span class="awake-only" id="k4n">0:03</span><span class="asleep-only">0<span class="u">min</span></span></div>
+      <div class="t-cap"><span class="asleep-only">Do a task to earn more.</span><span class="awake-only">Almost done!</span></div></div>
+    </div>
+  </div></div>
+  <div class="applist">
+    <div class="app" style="background:#FF5A5F"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
+    <div class="app" style="background:#7C5CE6"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
+    <div class="app" style="background:#14A89A"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
+    <div class="app" style="background:#3B86F7"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
+  </div>
+</div>
+<div class="scene" id="k5">
+  <div class="cap" id="k5a">Good days<br><em>grow your world</em></div>
+  <div class="cap c2" id="k5b">128 worlds<br><em>to explore</em></div>
+  <div class="wp" id="wp6">
+    <div id="wsc"></div>
+    <div class="wtop"><span class="wplace" id="wpl">Meadow · Clover</span><span class="wweek" id="wwk">Week 1 of 4</span></div>
+    <div class="wcomb" id="wcb"></div>
+    <div class="wmsg" id="wmsg">Do your tasks to fill a cell</div>
+  </div>
+  <div class="wgrid" id="wgrid"></div>
+</div>
+<div class="scene end" id="k6">
+  <svg class="bgcomb" style="left:-40px;top:40px;width:260px;height:160px"><use href="#comb"/></svg>
+  <svg class="bgcomb" style="right:-40px;bottom:30px;width:260px;height:160px;transform:scaleX(-1)"><use href="#comb"/></svg>
+  <div class="zee endzee" id="k6z"><img class="w" src="assets/bee-wings.svg"><img src="assets/bee-body.svg"></div>
+  <div class="wordmark" id="k6w">BeeZee</div>
+  <div class="tag2" id="k6t">Have fun, busy bee!</div>
+</div>
+
+<!-- ================= PARENTS ================= -->
+<div class="scene" id="p0">
+  <div class="dripTop" id="p0drip"></div>
+  <div class="zee" id="p0z" style="position:absolute;width:240px;height:240px"><img class="w" src="assets/bee-wings.svg"><img src="assets/bee-body.svg"></div>
+  <div class="title" id="p0t">Setting up<br>BeeZee</div>
+  <div class="forpill" id="p0p">for parents</div>
+  <div class="subtag" id="p0s">About 3 minutes</div>
+</div>
+<div class="scene" id="p1">
+  <div class="cap"><span class="n">1</span>Add your child</div>
+  <div class="bp" id="p1p" style="top:170px"><div class="screen">
+    <div class="status"><span>9:41</span><span class="notch"></span><span class="bars"></span></div>
+    <div class="h1s">Who is this for?</div>
+    <div class="subs">Add your first child. You can add more later.</div>
+    <div class="lbl">Child's first name</div>
+    <div class="field"><span id="p1name"></span><span class="caret" id="p1caret"></span></div>
+    <div class="sec">Starter tasks</div>
+    <div class="srow"><span class="pic grape"><svg><use href="#i-bed"/></svg></span><span class="tt">Make your bed<small>+5 min · Must do</small></span><span class="circ" id="p1c0"><svg><use href="#i-checkmark"/></svg></span></div>
+    <div class="srow"><span class="pic pink"><svg><use href="#i-brush"/></svg></span><span class="tt">Brush teeth<small>+5 min · Must do</small></span><span class="circ" id="p1c1"><svg><use href="#i-checkmark"/></svg></span></div>
+    <div class="srow"><span class="pic sky"><svg><use href="#i-book"/></svg></span><span class="tt">Reading, 20 min<small>+15 min · Bonus</small></span><span class="circ" id="p1c2"><svg><use href="#i-checkmark"/></svg></span></div>
+    <span class="btn green bottombtn" id="p1btn">Add with <span id="p1cnt">0</span>&nbsp;tasks</span>
+  </div></div>
+  <div class="finger" id="p1f"></div>
+</div>
+<div class="scene" id="p2">
+  <div class="cap"><span class="n">2</span>Link their phone</div>
+  <div class="sp" id="p2a" style="left:28px;top:190px;width:300px;height:620px"><div class="screen" style="background:#F4F7FF">
+    <div class="status"><span>9:43</span><span class="notch" style="width:70px"></span><span class="bars"></span></div>
+    <div class="h1s" style="font-size:26px;margin-top:10px">Link Mia's phone</div>
+    <div class="lbl" style="text-align:center;margin:14px 0 10px;letter-spacing:.06em">CODE FOR THEIR PHONE</div>
+    <svg class="qr" id="qrA" viewBox="0 0 29 29"></svg>
+    <div class="code">K7P 4QX</div>
+    <div class="linked" id="p2lk">Linked!</div>
+  </div></div>
+  <div class="sp" id="p2b" style="left:300px;top:330px;width:220px;height:450px"><div class="screen" style="height:100%;padding:0">
+    <div class="cam"><div class="seen" id="p2seen"><svg viewBox="0 0 29 29" id="qrB" style="width:100%;height:100%"></svg></div><div class="br"><i></i><i></i><i></i><i></i></div><div class="scan" id="p2scan"></div></div>
+    <div class="joined" id="p2j"><span class="bigok"><svg><use href="#i-checkmark"/></svg></span>Joined<br>the family!</div>
+  </div></div>
+</div>
+<div class="scene" id="p3">
+  <div class="cap"><span class="n">3</span>On their phone</div>
+  <div class="bp" id="p3p" style="top:170px"><div class="screen">
+    <div class="status"><span>9:44</span><span class="notch"></span><span class="bars"></span></div>
+    <div class="h1s">Set up this phone</div>
+    <div class="subs">A few short steps and the lock is ready.</div>
+    <div class="srow"><span class="pic teal"><svg><use href="#i-shield-checkmark"/></svg></span><span class="tt">Let BeeZee lock apps<small id="p3s0">Allow with Screen Time</small></span><span class="circ" id="p3c0"><svg><use href="#i-checkmark"/></svg></span></div>
+    <div class="srow"><span class="pic coral"><svg><use href="#i-lock-closed"/></svg></span><span class="tt">Choose the apps to lock<small id="p3s1">Games, video, social</small></span><span class="circ" id="p3c1"><svg><use href="#i-checkmark"/></svg></span></div>
+    <div class="srow"><span class="pic sun"><svg><use href="#i-key"/></svg></span><span class="tt">Make a parent PIN<small><span class="dots" id="p3dots"><i></i><i></i><i></i><i></i></span></small></span><span class="circ" id="p3c2"><svg><use href="#i-checkmark"/></svg></span></div>
+    <div class="allok" id="p3ok"><svg style="width:24px;height:24px"><use href="#i-checkmark-done"/></svg>Everything is working.</div>
+  </div></div>
+</div>
+<div class="scene" id="p4">
+  <div class="cap"><span class="n">4</span>Approve <em>with a tap</em></div>
+  <div class="bp" id="p4p"><div class="screen" style="background:#F4F7FF">
+    <div class="status"><span>4:06</span><span class="notch"></span><span class="bars"></span></div>
+    <div class="app-top"><span class="hi">The Riveras</span><span class="avatar" style="background:var(--sky)">R</span></div>
+    <div class="sec">Waiting for you</div>
+    <div class="parentcard" id="p4card">
+      <div class="row"><span class="avatar coral">M</span><div><b>Mia</b> fed Biscuit<br><small>Just now · +10 min</small></div></div>
+      <div class="pbtn"><span class="btn green" id="p4ap"><svg><use href="#i-checkmark"/></svg><span>Approve</span></span><span class="btn plain">Not yet</span></div>
+    </div>
+    <div class="parentcard"><div class="row"><span class="avatar" style="background:var(--grape)">L</span><div><b>Leo</b><br><small>30 min in the bank · apps asleep</small></div></div></div>
+  </div></div>
+  <div class="banner" id="p4bn"><span class="n-icon"><img src="assets/bee.svg"></span><div><b>BeeZee</b><br>Mia did “Feed Biscuit”. Approve?</div></div>
+  <div class="finger" id="p4f"></div>
+  <div class="toast" id="p4toast">Mia earned 10 minutes.</div>
+</div>
+<div class="scene" id="p5">
+  <div class="cap" id="p5a">Timer runs out?<br><em>Apps go to sleep</em></div>
+  <div class="cap c2" id="p5b">You stay<br><em>in charge</em></div>
+  <div id="p5A">
+    <div class="bigticket" style="top:300px"><div class="ticket" id="p5tk">
+      <svg class="comb"><use href="#comb"/></svg>
+      <div class="ticket-top">
+        <div class="zee lg" id="p5z" style="width:150px;height:150px">
+          <img class="w awake-only" src="assets/bee-wings.svg"><img class="awake-only" src="assets/bee-body.svg">
+          <img class="asleep-only" src="assets/bee-sleepy.svg">
+          <span class="zzz asleep-only" style="font-size:30px;right:-24px">z<i style="font-size:36px">z</i><b style="font-size:44px">z</b></span>
+        </div>
+        <div><div class="t-label"><span class="awake-only">Time left</span><span class="asleep-only">Apps are asleep</span></div>
+        <div class="t-value"><span class="awake-only" id="p5n">0:03</span><span class="asleep-only">0<span class="u">min</span></span></div></div>
+      </div>
+    </div></div>
+    <div class="applist" style="top:640px">
+      <div class="app" style="background:#FF5A5F"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
+      <div class="app" style="background:#7C5CE6"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
+      <div class="app" style="background:#14A89A"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
+      <div class="app" style="background:#3B86F7"><div class="lk"><svg><use href="#i-lock-closed"/></svg></div></div>
+    </div>
+  </div>
+  <div class="kidcard" id="p5card">
+    <div class="row"><span class="avatar coral">M</span><div><div class="nm">Mia</div><div class="st" id="p5st">Apps asleep</div></div><div class="mins"><span id="p5m">30</span><small>MIN</small></div></div>
+    <div class="pbtn" style="margin-top:22px"><span class="btn honey" id="p5g"><svg><use href="#i-gift"/></svg>Gift</span><span class="btn plain" id="p5l"><svg><use href="#i-lock-closed"/></svg>Lock now</span></div>
+  </div>
+  <div class="plus" id="p5pl">+15 min</div>
+  <div class="finger" id="p5f"></div>
+</div>
+<div class="scene end" id="p6">
+  <svg class="bgcomb" style="left:-40px;top:40px;width:260px;height:160px"><use href="#comb"/></svg>
+  <svg class="bgcomb" style="right:-40px;bottom:30px;width:260px;height:160px;transform:scaleX(-1)"><use href="#comb"/></svg>
+  <div class="zee endzee" id="p6z"><img class="w" src="assets/bee-wings.svg"><img src="assets/bee-body.svg"></div>
+  <div class="wordmark" id="p6w">BeeZee</div>
+  <div class="tag2" id="p6t">Chores first. Screen time after.</div>
+  <div class="url" id="p6u">Help: getbeezee.app/support</div>
+</div>
+
+</div>
+<script src="assets/worlds/worlds.js"></script>
+<script>
+const V = window.VIDEO || new URLSearchParams(location.search).get('v') || 'kids';
+const PFX = V === 'kids' ? 'k' : 'p';
+const D = window.D || (V === 'kids' ? [3.6, 3.6, 3.6, 4.0, 4.4, 5.6, 3.6] : [3.6, 4.4, 4.6, 4.6, 4.4, 7.0, 3.8]);
+const S = []; { let a = 0; for (const d of D) { S.push(a); a += d; } }
+window.TOTAL = D.reduce((a, b) => a + b, 0);
+const $ = (id) => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const p = (u, a, b) => cl((u - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eb = (x) => { const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const pop = (el, u, a, dur = .35) => { const k = p(u, a, a + dur); el.style.opacity = k > 0 ? 1 : 0; el.style.transform = `scale(${k > 0 ? eb(k) : 0})`; };
+const rise = (el, u, a, dy = 24, base = '') => { const q = p(u, a, a + .4); el.style.opacity = q; el.style.transform = `${base} translateY(${(1 - eo(q)) * dy}px)`; };
+function flap(z, t, sp = 1) { const w = z.querySelector('.w'); if (w) { const s = Math.sin(t * 44 * sp); w.style.transform = `scaleY(${0.9 + 0.1 * s}) scaleX(${1 + 0.02 * s})`; } }
+function finger(f, u, x, y, from, tapAt, dx = 80, dy = 160) {
+  const k = eo(p(u, from, tapAt));
+  f.style.left = (x + (1 - k) * dx) + 'px'; f.style.top = (y + (1 - k) * dy) + 'px';
+  f.style.opacity = p(u, from, from + .2) * (1 - p(u, tapAt + .3, tapAt + .6));
+  f.style.transform = `scale(${u > tapAt && u < tapAt + .25 ? .8 : 1})`;
+}
+function phoneIn(el, u) { const k = eo(p(u, 0, .6)); el.style.transform = `translateY(${(1 - k) * 200}px)`; }
+// a decorative QR-looking pattern (not a real code)
+(function () {
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  let m = '';
+  const fp = (x, y) => `<path d="M${x} ${y}h7v7h-7z M${x + 1} ${y + 1}v5h5v-5z" fill-rule="evenodd"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
+  for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) {
+    const inF = (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20);
+    if (!inF && r() > .52) m += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  const svg = `<g fill="#1E1A17">${fp(0, 0)}${fp(22, 0)}${fp(0, 22)}${m}</g>`;
+  $('qrA').innerHTML = svg; $('qrB').innerHTML = svg;
+})();
+// coins
+const coins = $('k2coins');
+for (let i = 0; i < 7; i++) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); c.setAttribute('class', 'coin'); c.innerHTML = '<use href="#hex"/>'; coins.appendChild(c); }
+// worlds
+const WD = window.BZ_WORLDS;
+const AT = { combFull: 'A full comb!', newThing: 'Something new grew!', worldComplete: 'World complete!', chip_one: '{{count}} honey day', chip_other: '{{count}} honey days', weekOf: 'Week {{n}} of 4', todayEmptyLittle: 'Do your tasks to fill a cell' };
+const tt = (k, v = {}) => (AT[k] || '').replace(/{{(\w+)}}/g, (_, x) => v[x]);
+const plural = (n) => tt(n === 1 ? 'chip_one' : 'chip_other', { count: n });
+$('wsc').innerHTML = WD.demo.slice(0, 4).map((d) => `<img class="sc" src="assets/worlds/s${d.i}.svg">`).join('');
+const pick = [0, 2, 4, 5, 7, 9, 14, 19, 28].map((k) => WD.tour[k]);
+$('wgrid').innerHTML = pick.map((w) => `<div class="wcard"><img src="assets/worlds/s${w.i}.svg"><b>${w.world}</b></div>`).join('');
+let lastComb = '';
+const setComb = (st, f) => { const k = st + ':' + f; if (k !== lastComb) { $('wcb').innerHTML = WD.demo[st].combs[f]; lastComb = k; } };
+const WT = { fill0: .5, gap: .17, stages: [2.0, 2.4, 2.8], done: 3.05, out: 3.35 };
+
+function intro(pre, u, t) {
+  const k = eo(p(u, 0, 1.3));
+  const x = -260 + (150 + 260) * k, y = 470 - 260 * Math.sin(k * Math.PI * .5) - 60 * Math.sin(k * Math.PI * 2) * (1 - k);
+  const z = $(pre + 'z'); z.style.left = x + 'px'; z.style.top = (y + Math.sin(u * 3) * 8) + 'px'; z.style.transform = `rotate(${(1 - k) * 25 + Math.sin(u * 3) * 4}deg)`; flap(z, t);
+  $(pre + 'drip').style.transform = `translateY(${-120 + 120 * eo(p(u, 0, .7))}px)`;
+  rise($(pre + 't'), u, .8, 30);
+  const q = p(u, 1.2, 1.55); $(pre + 'p').style.opacity = q > 0 ? 1 : 0; $(pre + 'p').style.transform = `translateX(-50%) scale(${q > 0 ? eb(q) : 0})`;
+}
+function ending(pre, u, t, extra = []) {
+  const z = $(pre + 'z'); const k = eb(p(u, 0, .6)); z.style.transform = `scale(${k}) translateY(${Math.sin(u * 2.6) * 10}px) rotate(${Math.sin(u * 2) * 5}deg)`; flap(z, t);
+  [[pre + 'w', .4], [pre + 't', .8], ...extra].forEach(([id, a]) => rise($(id), u, a));
+}
+function lockScene(pre, u, t, sleepAt = 1.8) {
+  const secs = Math.max(0, 3 - Math.floor(p(u, .2, sleepAt - .1) * 3.999)); $(pre + 'n').textContent = '0:0' + secs;
+  const asleep = u > sleepAt; $(pre + 'tk').classList.toggle('asleep', asleep);
+  const z = $(pre + 'z'); if (!asleep) { flap(z, t); z.style.transform = `translateY(${Math.sin(u * 3) * 5}px)`; } else { z.style.transform = `scale(${1 + .03 * Math.sin(u * 2)})`; }
+  $(pre + 'tk').style.transform = `scale(${1 + .05 * Math.sin(p(u, sleepAt - .05, sleepAt + .3) * Math.PI)})`;
+  document.querySelectorAll('#' + pre + ' .lk').forEach((l, i) => { const q = p(u, sleepAt + .2 + i * .12, sleepAt + .5 + i * .12); l.style.opacity = q; l.style.transform = `scale(${q > 0 ? eb(q) : 0})`; });
+  document.querySelectorAll('#' + pre + ' .zzz i, #' + pre + ' .zzz b').forEach((x) => x.style.animation = 'none');
+}
+
+const SCENES = {
+  k: [
+    (u, d, t) => { intro('k0', u, t); pop($('k0b'), u, 1.0); $('k0b').style.transform += ` rotate(${-3 + Math.sin(u * 6) * 2}deg)`; },
+    (u) => {
+      phoneIn($('k1p'), u);
+      const tapAt = 1.5; finger($('k1f'), u, 393, 458, .7, tapAt);
+      const done = u > tapAt + .12; $('k1b').style.display = done ? 'none' : ''; $('k1d').style.display = done ? '' : 'none';
+      $('k1d').style.transform = `scale(${done ? eb(p(u, tapAt + .12, tapAt + .45)) : 0})`;
+      const pl = p(u, tapAt + .2, tapAt + 1.4); const P = $('k1pl'); P.style.left = '250px'; P.style.top = (440 - 90 * eo(pl)) + 'px'; P.style.opacity = pl > 0 ? (pl < .7 ? 1 : 1 - (pl - .7) / .3) : 0;
+      $('k1t').style.transform = `scale(${1 + .04 * Math.sin(p(u, tapAt, tapAt + .4) * Math.PI)})`;
+    },
+    (u, d, t) => {
+      const c = p(u, .1, .45); $('k2c').style.opacity = c; $('k2c').style.transform = `translateX(-50%) scale(${c > 0 ? eb(c) : 0})`;
+      const k = eb(p(u, 0, .5)); $('k2tk').style.transform = `scale(${.8 + .2 * k})`;
+      const n = Math.round(35 + 10 * eo(p(u, .9, 2.0))); $('k2n').textContent = n;
+      flap($('k2z'), t); $('k2z').style.transform = `translateY(${Math.sin(u * 3) * 5}px) rotate(${Math.sin(u * 2.5) * 4}deg)`;
+      [...coins.children].forEach((c, i) => {
+        const a = .5 + i * .14, q = p(u, a, a + .6);
+        const sx = 60 + i * 70, sy = 960, tx = 360, ty = 470;
+        c.style.left = (sx + (tx - sx) * eo(q)) + 'px'; c.style.top = (sy + (ty - sy) * eo(q) - Math.sin(q * Math.PI) * 120) + 'px';
+        c.style.opacity = q > 0 && q < 1 ? 1 : 0; c.style.transform = `rotate(${q * 360}deg) scale(${1 - .4 * q})`;
+      });
+    },
+    (u, d, t) => {
+      const tapAt = 1.5, on = u > tapAt + .1;
+      finger($('k3f'), u, 330, 585, .7, tapAt, 60, 140);
+      $('k3btn').style.transform = `scale(${u > tapAt && u < tapAt + .2 ? .95 : 1})`;
+      $('k3btn').style.opacity = 1 - p(u, tapAt + .4, tapAt + .8);
+      $('k3l').textContent = on ? 'Time left' : 'In my bank';
+      const left = 45 * 60 - Math.floor(Math.max(0, u - tapAt) * 1.0);
+      $('k3n').textContent = on ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : '45';
+      $('k3u').style.display = on ? 'none' : '';
+      $('k3c').textContent = on ? 'Your apps are open. Have fun!' : 'Ready when you are';
+      $('k3tk').style.transform = `scale(${1 + .05 * Math.sin(p(u, tapAt + .1, tapAt + .45) * Math.PI)})`;
+      flap($('k3z'), t, on ? 1.4 : 1); $('k3z').style.transform = `translateY(${Math.sin(u * (on ? 6 : 3)) * (on ? 9 : 5)}px)`;
+      $('k3apps').style.transform = `translateY(${-140 * eo(p(u, tapAt + .5, tapAt + 1.0))}px)`;
+      document.querySelectorAll('#k3apps .app').forEach((a, i) => {
+        const q = p(u, tapAt + .5 + i * .12, tapAt + .8 + i * .12);
+        a.querySelector('.lk').style.opacity = 1 - q;
+        a.style.transform = `translateY(${-Math.sin(q * Math.PI) * 26}px)`;
+      });
+    },
+    (u, d, t) => lockScene('k4', u, t),
+    (u, d, t) => {
+      const T = WT;
+      const k = eo(p(u, 0, .5)); const o = p(u, T.out, T.out + .35);
+      $('wp6').style.transform = `translateY(${(1 - k) * 240}px) scale(${1 - .25 * eo(o)})`; $('wp6').style.opacity = 1 - o;
+      $('k5a').style.opacity = 1 - o; $('k5b').style.opacity = p(u, T.out + .1, T.out + .45);
+      $('k5b').style.transform = `translateY(${(1 - eo(p(u, T.out + .1, T.out + .45))) * 20}px)`;
+      let st = 0; T.stages.forEach((a, i) => { if (u >= a) st = i + 1; });
+      const days = st > 0 ? 7 : Math.max(0, Math.min(7, Math.floor((u - T.fill0) / T.gap) + 1));
+      setComb(st, days);
+      document.querySelectorAll('#wsc img').forEach((im, i) => { const a = i === 0 ? -1 : T.stages[i - 1]; const on = i === 0 ? (st === 0 ? 1 : 1 - p(u, T.stages[0], T.stages[0] + .25)) : (st === i ? p(u, a, a + .25) : (st > i ? 1 - p(u, T.stages[i], T.stages[i] + .25) : 0)); im.style.opacity = on; });
+      $('wpl').textContent = WD.demo[st].world + ' · ' + WD.demo[st].stage; $('wwk').textContent = tt('weekOf', { n: st + 1 });
+      const fullAt = T.fill0 + 6 * T.gap; const msg = $('wmsg');
+      if (u >= T.done) { msg.textContent = tt('worldComplete'); msg.classList.add('big'); }
+      else if (st > 0) { msg.textContent = tt('newThing'); msg.classList.add('big'); }
+      else if (u >= fullAt) { msg.textContent = tt('combFull'); msg.classList.add('big'); }
+      else { msg.textContent = days ? plural(days) : tt('todayEmptyLittle'); msg.classList.remove('big'); }
+      const bump = Math.max(...[fullAt, ...T.stages].map((a) => Math.sin(p(u, a, a + .3) * Math.PI)));
+      $('wcb').style.transform = `scale(${1 + .1 * bump})`;
+      document.querySelectorAll('#wgrid .wcard').forEach((c, i) => { const a = T.out + .25 + i * .08; const q = p(u, a, a + .35); c.style.opacity = q > 0 ? 1 : 0; c.style.transform = `scale(${q > 0 ? eb(q) : 0}) translateY(${Math.sin(u * 2 + i) * 4}px)`; });
+    },
+    (u, d, t) => ending('k6', u, t),
+  ],
+  p: [
+    (u, d, t) => { intro('p0', u, t); rise($('p0s'), u, 1.5); },
+    (u) => {
+      phoneIn($('p1p'), u);
+      const name = 'Mia'; const n = Math.floor(p(u, .6, 1.2) * 3.999); $('p1name').textContent = name.slice(0, n);
+      $('p1caret').style.opacity = u < 1.4 ? (Math.floor(u * 3) % 2 ? 1 : .2) : 0;
+      let cnt = 0;
+      [1.5, 1.85, 2.2].forEach((a, i) => { const on = u > a; if (on) cnt++; const c = $('p1c' + i); c.classList.toggle('on', on); c.style.transform = `scale(${1 + .25 * Math.sin(p(u, a, a + .3) * Math.PI)})`; });
+      $('p1cnt').textContent = cnt;
+      const tapAt = 3.0; finger($('p1f'), u, 235, 905, 2.4, tapAt, 40, -60);
+      $('p1btn').style.transform = `scale(${u > tapAt && u < tapAt + .22 ? .95 : 1})`;
+      $('p1p').style.transform += ` translateX(${-600 * eo(p(u, 3.5, 4.2))}px)`;
+    },
+    (u) => {
+      $('p2a').style.transform = `translateY(${(1 - eo(p(u, 0, .6))) * 200}px)`;
+      const kIn = eo(p(u, .3, 1.0)); $('p2b').style.transform = `translateX(${(1 - kIn) * 300}px) rotate(${-6 + 6 * (1 - kIn)}deg)`;
+      const seen = p(u, 1.0, 1.4); $('p2seen').style.opacity = seen; $('p2seen').style.transform = `scale(${.7 + .3 * seen})`;
+      const sc = (u * 1.6) % 1; $('p2scan').style.top = (120 + 200 * sc) + 'px'; $('p2scan').style.opacity = u < 2.3 && u > 1.0 ? 1 : 0;
+      const j = p(u, 2.3, 2.6); $('p2j').style.opacity = j; $('p2j').querySelector('.bigok').style.transform = `scale(${j > 0 ? eb(j) : 0})`;
+      const l = p(u, 2.6, 2.95); $('p2lk').style.opacity = l; $('p2lk').style.transform = `scale(${l > 0 ? eb(l) : 0})`;
+    },
+    (u) => {
+      phoneIn($('p3p'), u);
+      [1.0, 2.0, 3.0].forEach((a, i) => { const on = u > a; const c = $('p3c' + i); c.classList.toggle('on', on); c.style.transform = `scale(${1 + .3 * Math.sin(p(u, a, a + .3) * Math.PI)})`; });
+      $('p3s0').textContent = u > 1.0 ? 'Allowed' : 'Allow with Screen Time';
+      $('p3s1').textContent = u > 2.0 ? '12 apps chosen' : 'Games, video, social';
+      document.querySelectorAll('#p3dots i').forEach((d, i) => d.classList.toggle('f', u > 2.3 + i * .17));
+      const ok = p(u, 3.4, 3.8); $('p3ok').style.opacity = ok; $('p3ok').style.transform = `scale(${ok > 0 ? eb(ok) : 0})`;
+    },
+    (u) => {
+      phoneIn($('p4p'), u);
+      const b = $('p4bn'); const bi = eb(p(u, .3, .75)), bo = p(u, 1.3, 1.6);
+      b.style.transform = `translateY(${(1 - bi) * -200 - bo * 260}px)`; b.style.opacity = 1 - bo;
+      const tapAt = 2.0; finger($('p4f'), u, 110, 560, 1.3, tapAt, 120, 200);
+      $('p4ap').style.transform = `scale(${1 + .08 * Math.sin(p(u, tapAt + .1, tapAt + .5) * Math.PI)})`;
+      const g = p(u, tapAt + .3, tapAt + .6); $('p4card').style.opacity = 1 - g; $('p4card').style.transform = `translateX(${g * 80}px)`;
+      const ts = p(u, tapAt + .5, tapAt + .8); $('p4toast').style.opacity = ts; $('p4toast').style.transform = `translateY(${(1 - eo(ts)) * 30}px)`;
+    },
+    (u, d, t) => {
+      const sw = 3.2; // switch from "timer runs out" to "you stay in charge"
+      const o = p(u, sw, sw + .35);
+      $('p5A').style.opacity = 1 - o; $('p5A').style.transform = `scale(${1 - .2 * eo(o)})`;
+      if (u < sw + .4) lockScene('p5', u + .2, t, 1.6);
+      $('p5a').style.opacity = 1 - o; $('p5b').style.opacity = p(u, sw + .1, sw + .45);
+      const c = p(u, sw + .2, sw + .6); $('p5card').style.opacity = c; $('p5card').style.transform = `translateY(${(1 - eo(c)) * 60}px)`;
+      const tapAt = sw + 1.4; finger($('p5f'), u, 120, 470, sw + .8, tapAt, 100, 220);
+      $('p5g').style.transform = `scale(${u > tapAt && u < tapAt + .22 ? .94 : 1})`;
+      const gave = u > tapAt + .1;
+      $('p5m').textContent = Math.round(30 + 15 * eo(p(u, tapAt + .1, tapAt + .8)));
+      $('p5st').textContent = gave ? 'Ready to play' : 'Apps asleep';
+      const pl = p(u, tapAt + .1, tapAt + 1.2); const P = $('p5pl'); P.style.left = '330px'; P.style.top = (330 - 80 * eo(pl)) + 'px'; P.style.opacity = pl > 0 ? (pl < .7 ? 1 : 1 - (pl - .7) / .3) : 0;
+    },
+    (u, d, t) => ending('p6', u, t, [['p6u', 1.3]]),
+  ],
+};
+const SC = SCENES[PFX];
+window.render = function (t) {
+  for (let i = 0; i < D.length; i++) {
+    const u = t - S[i], d = D[i], el = $(PFX + i);
+    const fin = i === 0 ? 1 : p(u, 0, .3), fout = i === D.length - 1 ? 1 : 1 - p(u, d - .05, d + .25);
+    const vis = Math.min(fin, fout);
+    el.style.opacity = vis;
+    el.style.display = vis > 0 ? 'block' : 'none';
+    if (vis <= 0) continue;
+    el.style.transform = `translateY(${(1 - eo(fin)) * 30}px)`;
+    SC[i](u, d, t);
+  }
+};
+window.render(0);
+</script>
+</body></html>

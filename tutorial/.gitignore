@@ -1,0 +1,8 @@
+vo/
+frames*/
+*.npy
+audio_*.wav
+voice_*.wav
+out/
+tut_built*.html
+assets
