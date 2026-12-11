@@ -379,3 +379,17 @@ video::cue { opacity: 0; }
 :lang(ko) h1, :lang(ko) h2, :lang(ko) h3, :lang(ko) p { word-break: keep-all; }
 :lang(hi) h1 { line-height: 1.3; }
 :lang(ru) h1 { font-size: clamp(38px, 5.4vw, 64px); }
+
+/* tutorials */
+.tutorials { padding-top: 70px; }
+.tut-lead { color: var(--muted); margin-top: -6px; }
+.tut-grid { display: flex; justify-content: center; gap: 22px; margin-top: 26px; flex-wrap: wrap; }
+.tut { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 210px; text-decoration: none; color: var(--ink); }
+.tut-pic { position: relative; display: block; width: 100%; border-radius: 26px; overflow: hidden; box-shadow: 0 16px 36px rgba(58,42,30,.18); transition: transform .2s; }
+.tut-pic img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+.tut:hover .tut-pic { transform: translateY(-4px) rotate(-1deg); }
+.tut-play { position: absolute; left: 50%; top: 86%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--honey); box-shadow: 0 5px 0 var(--honey-edge); display: flex; align-items: center; justify-content: center; }
+.tut-play svg { width: 28px; height: 28px; margin-left: 4px; }
+.tut b { font-family: var(--display); font-weight: 600; font-size: 22px; margin-top: 12px; }
+.tut small { color: var(--muted); font-weight: 800; }
+@media (max-width: 560px) { .tutorials { padding-top: 48px; } .tut { width: calc(50% - 11px); } .tut-grid { gap: 22px 14px; } }

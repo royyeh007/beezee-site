@@ -96,3 +96,9 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest && e.target.closest('.lang-menu a');
   if (a) try { localStorage.setItem('bz-lang', a.dataset.lang); } catch (_) {}
 });
+
+// Tutorial links open the video in the page's language.
+document.addEventListener('DOMContentLoaded', () => {
+  const lang = document.documentElement.lang || 'en';
+  document.querySelectorAll('a[data-tut]').forEach((a) => { a.href = 'tutorial.html?for=' + a.dataset.tut + '&lang=' + encodeURIComponent(lang); });
+});
