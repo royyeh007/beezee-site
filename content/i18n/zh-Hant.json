@@ -162,5 +162,7 @@
   "On your own iPhone, open Settings and tap Family. Tap Add Member, then Create Child Account, and follow the steps. If your child already has an Apple Account, tap Invite Others instead and accept the invite on their phone.": "在你自己的 iPhone 上打開「設定」，點「家人」。點「加入成員」，再點「建立兒童帳號」，然後依照指示完成。如果孩子已經有 Apple 帳號，請改點「邀請其他人」，並在孩子的手機上接受邀請。",
   "On your child's phone, open Settings and sign in with your child's Apple Account. If your own account is signed in there, tap your name and Sign Out first.": "在孩子的手機上打開「設定」，用孩子的 Apple 帳號登入。如果上面登入的是你自己的帳號，請先點你的名字，再點「登出」。",
   "On your child's phone, make sure a passcode is set: Settings, then Face ID &amp; Passcode.": "確認孩子的手機有設定密碼：「設定」>「Face ID 與密碼」。",
-  "Phones managed by a school or a company (a device management profile) cannot use Family Sharing approval. Use “Approve on this phone only” there.": "由學校或公司管理的手機（裝有裝置管理描述檔）無法使用家人共享核准，請改用「只在這支手機上核准」。"
+  "Phones managed by a school or a company (a device management profile) cannot use Family Sharing approval. Use “Approve on this phone only” there.": "由學校或公司管理的手機（裝有裝置管理描述檔）無法使用家人共享核准，請改用「只在這支手機上核准」。",
+  "Still on your iPhone, set a Screen Time passcode for your child: Settings, Family, your child's name, Passcode &amp; Management, then Lock Screen Time Settings. Choose four digits your child doesn't know. Only you can then change Screen Time on their phone.": "繼續在你的 iPhone 上，為孩子設定「螢幕使用時間」密碼：「設定」>「家人」> 孩子的名字 >「密碼與管理」>「鎖定螢幕使用時間設定」。選一組孩子不知道的四位數字。這樣只有你能更改孩子手機上的「螢幕使用時間」。",
+  "If you approve on that phone only, set a Screen Time passcode on the child's phone itself: Settings, Screen Time, Passcode &amp; Management, then Lock Screen Time Settings.": "如果你只在那支手機上核准，請直接在孩子的手機上設定「螢幕使用時間」密碼：「設定」>「螢幕使用時間」>「密碼與管理」>「鎖定螢幕使用時間設定」。"
 }
