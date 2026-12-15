@@ -50,6 +50,16 @@ def fill(text: str) -> str:
     return text
 
 
+MAIL_SUBJECT = "BeeZee support"
+
+
+def tag_mail(page_html: str) -> str:
+    # Every support email starts with a BeeZee subject, so it's easy to spot in the inbox.
+    email = re.escape(SETTINGS["[SUPPORT EMAIL]"] or "[SUPPORT EMAIL]")
+    subject = MAIL_SUBJECT.replace(" ", "%20")
+    return re.sub(rf'href="mailto:({email})"', rf'href="mailto:\1?subject={subject}"', page_html)
+
+
 def mark_blanks(page_html: str) -> str:
     # Highlight any [BRACKETED] blank left, but not markdown link text.
     return re.sub(r"\[([A-Z0-9][^\]<>]{0,120})\]", r'<mark class="blank">[\1]</mark>', page_html)
@@ -153,7 +163,7 @@ def legal_pages() -> None:
         body = mark_blanks(body)
         out = page(f"{title} · BeeZee", f'<article class="legal">{body}</article>',
                    f"BeeZee {title.lower()}.")
-        (OUT / f"{slug}.html").write_text(out)
+        (OUT / f"{slug}.html").write_text(tag_mail(out))
 
 
 JS_STRINGS = ["Sound on", "Replay", "{{n}} honey days this week", "1 honey day this week", "Do your tasks to fill a cell",
@@ -188,7 +198,7 @@ def simple_pages() -> None:
             # point in-page links at this language's pages
             if suffix:
                 out = out.replace('href="index.html', f'href="{href("index", suffix)}').replace('href="support.html"', f'href="{href("support", suffix)}"').replace('href="family-sharing.html"', f'href="{href("family-sharing", suffix)}"')
-            (OUT / href(name, suffix)).write_text(out)
+            (OUT / href(name, suffix)).write_text(tag_mail(out))
         miss = {m for m in miss if m.isascii() and '@' not in m}
         if miss:
             missing[code] = sorted(miss)
