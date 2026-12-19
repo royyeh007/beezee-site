@@ -96,7 +96,6 @@
   "Which languages does it speak?": "यह कौन-सी भाषाएँ बोलता है?",
   "English, Spanish, Traditional and Simplified Chinese, Japanese, Korean, Hindi, French and Russian. Each phone can pick its own.": "अंग्रेज़ी, स्पेनिश, पारंपरिक और सरल चीनी, जापानी, कोरियाई, हिन्दी, फ़्रेंच और रूसी। हर फ़ोन अपनी भाषा चुन सकता है।",
   "Is there an Android version?": "क्या Android वर्शन है?",
-  "It's in testing now. Email": "अभी इसकी टेस्टिंग चल रही है। जल्दी आज़माना चाहें तो",
   "[SUPPORT EMAIL]": "[SUPPORT EMAIL]",
   "if you'd like to try it early.": "पर ईमेल करें।",
   "Less arguing. More honey.": "कम बहस। ज़्यादा शहद।",
@@ -165,5 +164,7 @@
   "Phones managed by a school or a company (a device management profile) cannot use Family Sharing approval. Use “Approve on this phone only” there.": "स्कूल या कंपनी द्वारा मैनेज किए गए फ़ोन (डिवाइस मैनेजमेंट प्रोफ़ाइल वाले) फ़ैमिली शेयरिंग से मंज़ूरी नहीं ले सकते। वहाँ “सिर्फ़ इसी फ़ोन पर मंज़ूरी दें” इस्तेमाल करें।",
   "Still on your iPhone, set a Screen Time passcode for your child: Settings, Family, your child's name, Passcode &amp; Management, then Lock Screen Time Settings. Choose four digits your child doesn't know. Only you can then change Screen Time on their phone.": "अपने iPhone पर ही बच्चे के लिए स्क्रीन टाइम पासकोड सेट करें: सेटिंग्स, परिवार, बच्चे का नाम, पासकोड और प्रबंधन, फिर स्क्रीन टाइम सेटिंग्ज़ लॉक करें। चार अंक चुनें जो बच्चा न जानता हो। फिर सिर्फ़ आप ही उसके फ़ोन पर स्क्रीन टाइम बदल सकेंगे।",
   "If you approve on that phone only, set a Screen Time passcode on the child's phone itself: Settings, Screen Time, Passcode &amp; Management, then Lock Screen Time Settings.": "अगर आप सिर्फ़ उसी फ़ोन पर मंज़ूरी देते हैं, तो बच्चे के फ़ोन पर ही स्क्रीन टाइम पासकोड सेट करें: सेटिंग्स, स्क्रीन टाइम, पासकोड और प्रबंधन, फिर स्क्रीन टाइम सेटिंग्ज़ लॉक करें।",
-  "Download on the App Store": "App Store से डाउनलोड करें"
+  "Download on the App Store": "App Store से डाउनलोड करें",
+  "Coming soon, and it will work across devices, so a parent on iPhone and a child on Android (or the other way round) can be in one family. It's in testing now. Email": "जल्द आ रहा है, और यह अलग-अलग डिवाइस पर साथ काम करेगा: iPhone वाले माता-पिता और Android वाला बच्चा (या इसका उल्टा) एक ही परिवार में रह सकते हैं। अभी इसकी टेस्टिंग चल रही है। जल्दी आज़माना चाहें तो",
+  "Android version coming soon. iPhone and Android will work together.": "Android संस्करण जल्द आ रहा है। iPhone और Android साथ-साथ काम करेंगे।"
 }

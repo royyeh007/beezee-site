@@ -96,7 +96,6 @@
   "Which languages does it speak?": "На каких языках он работает?",
   "English, Spanish, Traditional and Simplified Chinese, Japanese, Korean, Hindi, French and Russian. Each phone can pick its own.": "Английский, испанский, китайский (традиционный и упрощённый), японский, корейский, хинди, французский и русский. Каждый телефон выбирает свой язык.",
   "Is there an Android version?": "Есть ли версия для Android?",
-  "It's in testing now. Email": "Сейчас она на тестировании. Если хотите попробовать раньше, напишите на",
   "[SUPPORT EMAIL]": "[SUPPORT EMAIL]",
   "if you'd like to try it early.": ".",
   "Less arguing. More honey.": "Меньше споров. Больше мёда.",
@@ -165,5 +164,7 @@
   "Phones managed by a school or a company (a device management profile) cannot use Family Sharing approval. Use “Approve on this phone only” there.": "На телефонах, которыми управляет школа или компания (профиль управления устройством), одобрение через Семейный доступ не работает. Используйте там «Одобрить только на этом телефоне».",
   "Still on your iPhone, set a Screen Time passcode for your child: Settings, Family, your child's name, Passcode &amp; Management, then Lock Screen Time Settings. Choose four digits your child doesn't know. Only you can then change Screen Time on their phone.": "Там же, на своём iPhone, задайте код-пароль Экранного времени для ребёнка: Настройки, «Семья», имя ребёнка, «Код-пароль и управление», затем «Заблокировать настройки Экранного времени». Выберите четыре цифры, которых ребёнок не знает. Тогда менять Экранное время на его телефоне сможете только вы.",
   "If you approve on that phone only, set a Screen Time passcode on the child's phone itself: Settings, Screen Time, Passcode &amp; Management, then Lock Screen Time Settings.": "Если вы одобряете только на этом телефоне, задайте код-пароль Экранного времени на самом телефоне ребёнка: Настройки, «Экранное время», «Код-пароль и управление», затем «Заблокировать настройки Экранного времени».",
-  "Download on the App Store": "Загрузите в App Store"
+  "Download on the App Store": "Загрузите в App Store",
+  "Coming soon, and it will work across devices, so a parent on iPhone and a child on Android (or the other way round) can be in one family. It's in testing now. Email": "Скоро. Она будет работать на разных устройствах: родитель с iPhone и ребёнок с Android (или наоборот) смогут быть в одной семье. Сейчас она на тестировании. Если хотите попробовать раньше, напишите на",
+  "Android version coming soon. iPhone and Android will work together.": "Скоро версия для Android. iPhone и Android будут работать вместе."
 }

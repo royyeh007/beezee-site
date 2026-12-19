@@ -96,7 +96,6 @@
   "Which languages does it speak?": "対応している言語は？",
   "English, Spanish, Traditional and Simplified Chinese, Japanese, Korean, Hindi, French and Russian. Each phone can pick its own.": "英語、スペイン語、繁体字・簡体字中国語、日本語、韓国語、ヒンディー語、フランス語、ロシア語。スマホごとに言語を選べます。",
   "Is there an Android version?": "Android版はありますか？",
-  "It's in testing now. Email": "現在テスト中です。早めに試したい方は、",
   "[SUPPORT EMAIL]": "[SUPPORT EMAIL]",
   "if you'd like to try it early.": "までメールをください。",
   "Less arguing. More honey.": "言い合いは減って、はちみつは増える。",
@@ -165,5 +164,7 @@
   "Phones managed by a school or a company (a device management profile) cannot use Family Sharing approval. Use “Approve on this phone only” there.": "学校や会社が管理しているスマホ（デバイス管理プロファイルあり）では、ファミリー共有での承認は使えません。その場合は「このスマホだけで承認」を使ってください。",
   "Still on your iPhone, set a Screen Time passcode for your child: Settings, Family, your child's name, Passcode &amp; Management, then Lock Screen Time Settings. Choose four digits your child doesn't know. Only you can then change Screen Time on their phone.": "続けてあなたのiPhoneで、お子様のスクリーンタイム・パスコードを設定します：「設定」→「ファミリー」→お子様の名前→「パスコードと管理」→「スクリーンタイム設定をロック」。お子様が知らない4桁の数字を選んでください。これで、お子様のスマホのスクリーンタイムを変更できるのはあなただけになります。",
   "If you approve on that phone only, set a Screen Time passcode on the child's phone itself: Settings, Screen Time, Passcode &amp; Management, then Lock Screen Time Settings.": "このスマホだけで承認する場合は、お子様のスマホ自体にスクリーンタイム・パスコードを設定してください：「設定」→「スクリーンタイム」→「パスコードと管理」→「スクリーンタイム設定をロック」。",
-  "Download on the App Store": "App Storeからダウンロード"
+  "Download on the App Store": "App Storeからダウンロード",
+  "Coming soon, and it will work across devices, so a parent on iPhone and a child on Android (or the other way round) can be in one family. It's in testing now. Email": "近日公開予定です。デバイスをまたいで使えるので、保護者はiPhone、お子様はAndroid（その逆も）で同じ家族として使えます。 現在テスト中です。早めに試したい方は、",
+  "Android version coming soon. iPhone and Android will work together.": "Android版も近日公開。iPhoneとAndroidを一緒に使えるようになります。"
 }
