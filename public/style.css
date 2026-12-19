@@ -397,3 +397,8 @@ video::cue { opacity: 0; }
 /* family-sharing.html?app=1: opened from the app, nothing to tap away to */
 .in-app header.top nav, .in-app footer, .in-app .app-hide { display: none; }
 .in-app header.top .brand { pointer-events: none; }
+
+/* Apple's official App Store badge: shown as is, no extra styling on the artwork */
+.store-badge { display: inline-block; line-height: 0; border-radius: 10px; transition: transform .15s; }
+.store-badge img { display: block; height: 54px; width: auto; }
+.store-badge:hover { transform: translateY(-1px); }

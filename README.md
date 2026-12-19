@@ -36,8 +36,15 @@ The pages to give the stores:
 | Google Play account deletion URL | `/delete-account.html` |
 | Marketing URL | `https://getbeezee.app/` |
 
-## On launch day
+## App Store link
 
-Set `APP_STORE_URL` in `build.py`, and swap the button for Apple's official
-"Download on the App Store" badge from https://developer.apple.com/app-store/marketing/guidelines/
-(Apple's rules don't allow a homemade badge).
+BeeZee is live at https://apps.apple.com/app/id6844780230 (`APP_ID` and
+`APP_STORE_URL` in `build.py`). The link has no country in it, so Apple opens
+each visitor's own App Store. Every page also carries Apple's Smart App Banner.
+
+The buttons are Apple's official "Download on the App Store" badges, one per
+language, saved in `public/badges/` (Apple's rules don't allow a homemade
+badge). To refresh them, download each locale in `BADGE_LOCALE` from
+`https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/<locale>`
+into `public/badges/app-store-<locale>.svg`. Apple has no Hindi badge, so the
+Hindi page shows the English one.
