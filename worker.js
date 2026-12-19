@@ -3,7 +3,14 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (!url.pathname.endsWith('.mp4')) return env.ASSETS.fetch(request);
+    if (!url.pathname.endsWith('.mp4')) {
+      const r = await env.ASSETS.fetch(request);
+      // Post files under /social/ are fetched by the posting tools from other sites.
+      if (!url.pathname.startsWith('/social/')) return r;
+      const h = new Headers(r.headers);
+      h.set('Access-Control-Allow-Origin', '*');
+      return new Response(r.body, { status: r.status, headers: h });
+    }
 
     const res = await env.ASSETS.fetch(new Request(url.toString(), { method: 'GET' }));
     if (!res.ok) return res;
@@ -13,6 +20,7 @@ export default {
     headers.set('Content-Type', 'video/mp4');
     headers.set('Accept-Ranges', 'bytes');
     headers.set('Cache-Control', 'public, max-age=3600');
+    headers.set('Access-Control-Allow-Origin', '*');
     const etag = res.headers.get('ETag');
     if (etag) headers.set('ETag', etag);
 
