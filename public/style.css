@@ -402,3 +402,7 @@ video::cue { opacity: 0; }
 .store-badge { display: inline-block; line-height: 0; border-radius: 10px; transition: transform .15s; }
 .store-badge img { display: block; height: 54px; width: auto; }
 .store-badge:hover { transform: translateY(-1px); }
+.get-app { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.android-soon { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); max-width: 300px; }
+.last .get-app { align-items: center; }
+.last .android-soon { max-width: none; }

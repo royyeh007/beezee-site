@@ -96,7 +96,6 @@
   "Which languages does it speak?": "¿En qué idiomas habla?",
   "English, Spanish, Traditional and Simplified Chinese, Japanese, Korean, Hindi, French and Russian. Each phone can pick its own.": "Inglés, español, chino tradicional y simplificado, japonés, coreano, hindi, francés y ruso. Cada teléfono puede elegir el suyo.",
   "Is there an Android version?": "¿Hay versión para Android?",
-  "It's in testing now. Email": "Está en pruebas ahora. Escribe a",
   "[SUPPORT EMAIL]": "[SUPPORT EMAIL]",
   "if you'd like to try it early.": "si quieres probarla antes.",
   "Less arguing. More honey.": "Menos peleas. Más miel.",
@@ -165,5 +164,7 @@
   "Phones managed by a school or a company (a device management profile) cannot use Family Sharing approval. Use “Approve on this phone only” there.": "Los teléfonos gestionados por un colegio o una empresa (con un perfil de gestión de dispositivos) no pueden usar la aprobación de En familia. Ahí usa “Aprobar solo en este teléfono”.",
   "Still on your iPhone, set a Screen Time passcode for your child: Settings, Family, your child's name, Passcode &amp; Management, then Lock Screen Time Settings. Choose four digits your child doesn't know. Only you can then change Screen Time on their phone.": "Todavía en tu iPhone, pon un código de Tiempo de uso para tu hijo: Ajustes, Familia, el nombre de tu hijo, Código y gestión, y luego Bloquear ajustes de Tiempo de uso. Elige cuatro dígitos que tu hijo no sepa. Así solo tú podrás cambiar Tiempo de uso en su teléfono.",
   "If you approve on that phone only, set a Screen Time passcode on the child's phone itself: Settings, Screen Time, Passcode &amp; Management, then Lock Screen Time Settings.": "Si apruebas solo en ese teléfono, pon un código de Tiempo de uso en el propio teléfono de tu hijo: Ajustes, Tiempo de uso, Código y gestión, y luego Bloquear ajustes de Tiempo de uso.",
-  "Download on the App Store": "Descárgalo en el App Store"
+  "Download on the App Store": "Descárgalo en el App Store",
+  "Coming soon, and it will work across devices, so a parent on iPhone and a child on Android (or the other way round) can be in one family. It's in testing now. Email": "Muy pronto, y funcionará entre dispositivos: un padre con iPhone y un hijo con Android (o al revés) pueden estar en la misma familia. Está en pruebas ahora. Escribe a",
+  "Android version coming soon. iPhone and Android will work together.": "Versión para Android muy pronto. iPhone y Android funcionarán juntos."
 }

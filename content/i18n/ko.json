@@ -96,7 +96,6 @@
   "Which languages does it speak?": "어떤 언어를 지원하나요?",
   "English, Spanish, Traditional and Simplified Chinese, Japanese, Korean, Hindi, French and Russian. Each phone can pick its own.": "영어, 스페인어, 중국어 번체와 간체, 일본어, 한국어, 힌디어, 프랑스어, 러시아어를 지원해요. 휴대폰마다 언어를 따로 고를 수 있어요.",
   "Is there an Android version?": "Android 버전도 있나요?",
-  "It's in testing now. Email": "지금 테스트 중이에요. 먼저 써 보고 싶다면 이메일을 보내 주세요:",
   "[SUPPORT EMAIL]": "[SUPPORT EMAIL]",
   "if you'd like to try it early.": ".",
   "Less arguing. More honey.": "다툼은 줄고, 꿀은 늘고.",
@@ -165,5 +164,7 @@
   "Phones managed by a school or a company (a device management profile) cannot use Family Sharing approval. Use “Approve on this phone only” there.": "학교나 회사가 관리하는 휴대폰(기기 관리 프로파일)은 가족 공유 승인을 쓸 수 없어요. 그럴 땐 ‘이 휴대폰에서만 승인’을 사용하세요.",
   "Still on your iPhone, set a Screen Time passcode for your child: Settings, Family, your child's name, Passcode &amp; Management, then Lock Screen Time Settings. Choose four digits your child doesn't know. Only you can then change Screen Time on their phone.": "계속 내 iPhone에서 자녀의 스크린 타임 암호를 설정하세요: 설정, 가족, 자녀 이름, 암호 및 관리, 스크린 타임 설정 잠금. 자녀가 모르는 네 자리 숫자를 고르세요. 그러면 자녀 휴대폰의 스크린 타임은 나만 바꿀 수 있어요.",
   "If you approve on that phone only, set a Screen Time passcode on the child's phone itself: Settings, Screen Time, Passcode &amp; Management, then Lock Screen Time Settings.": "그 휴대폰에서만 승인한다면, 자녀 휴대폰 자체에 스크린 타임 암호를 설정하세요: 설정, 스크린 타임, 암호 및 관리, 스크린 타임 설정 잠금.",
-  "Download on the App Store": "App Store에서 다운로드하기"
+  "Download on the App Store": "App Store에서 다운로드하기",
+  "Coming soon, and it will work across devices, so a parent on iPhone and a child on Android (or the other way round) can be in one family. It's in testing now. Email": "곧 출시돼요. 기기에 상관없이 함께 쓸 수 있어서, 부모는 iPhone, 아이는 Android(또는 그 반대)로 한 가족이 될 수 있어요. 지금 테스트 중이에요. 먼저 써 보고 싶다면 이메일을 보내 주세요:",
+  "Android version coming soon. iPhone and Android will work together.": "Android 버전도 곧 출시돼요. iPhone과 Android를 함께 쓸 수 있어요."
 }

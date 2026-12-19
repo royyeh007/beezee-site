@@ -96,7 +96,6 @@
   "Which languages does it speak?": "支持哪些语言？",
   "English, Spanish, Traditional and Simplified Chinese, Japanese, Korean, Hindi, French and Russian. Each phone can pick its own.": "英语、西班牙语、繁体和简体中文、日语、韩语、印地语、法语和俄语。每部手机都能选自己的语言。",
   "Is there an Android version?": "有安卓版吗？",
-  "It's in testing now. Email": "正在测试中。请发邮件到",
   "[SUPPORT EMAIL]": "[SUPPORT EMAIL]",
   "if you'd like to try it early.": "，即可抢先试用。",
   "Less arguing. More honey.": "少吵架，多蜂蜜。",
@@ -165,5 +164,7 @@
   "Phones managed by a school or a company (a device management profile) cannot use Family Sharing approval. Use “Approve on this phone only” there.": "由学校或公司管理的手机（装有设备管理描述文件）无法使用家人共享批准，请改用“仅在此手机上批准”。",
   "Still on your iPhone, set a Screen Time passcode for your child: Settings, Family, your child's name, Passcode &amp; Management, then Lock Screen Time Settings. Choose four digits your child doesn't know. Only you can then change Screen Time on their phone.": "继续在你的 iPhone 上，为孩子设置“屏幕使用时间”密码：“设置”>“家人”> 孩子的名字 >“密码与管理”>“锁定屏幕使用时间设置”。选一个孩子不知道的四位数字。这样只有你能更改孩子手机上的“屏幕使用时间”。",
   "If you approve on that phone only, set a Screen Time passcode on the child's phone itself: Settings, Screen Time, Passcode &amp; Management, then Lock Screen Time Settings.": "如果你只在那部手机上批准，请直接在孩子的手机上设置“屏幕使用时间”密码：“设置”>“屏幕使用时间”>“密码与管理”>“锁定屏幕使用时间设置”。",
-  "Download on the App Store": "在 App Store 下载"
+  "Download on the App Store": "在 App Store 下载",
+  "Coming soon, and it will work across devices, so a parent on iPhone and a child on Android (or the other way round) can be in one family. It's in testing now. Email": "即将推出，而且支持跨设备：家长用 iPhone、孩子用 Android（或反过来）也能在同一个家庭里使用。 正在测试中。请发邮件到",
+  "Android version coming soon. iPhone and Android will work together.": "Android 版即将推出，iPhone 和 Android 可以一起使用。"
 }

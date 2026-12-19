@@ -38,6 +38,9 @@ BADGE_LOCALE = {"en": "en-us", "es": "es-es", "fr": "fr-fr", "hi": "hi-in", "ja"
                 "ko": "ko-kr", "ru": "ru-ru", "zh-Hans": "zh-cn", "zh-Hant": "zh-tw"}
 
 
+ANDROID_NOTE = "Android version coming soon. iPhone and Android will work together."
+
+
 def badge(code: str) -> str:
     local = f"badges/app-store-{BADGE_LOCALE[code]}.svg"
     if (OUT / local).exists():
@@ -200,7 +203,7 @@ def simple_pages() -> None:
         for name in ("index", "support", "family-sharing"):
             src = fill((ROOT / "content" / f"{name}.html").read_text())
             if APP_STORE_URL:
-                src = src.replace("<!--APPSTORE-->", f'<a class="store-badge" href="{html.escape(APP_STORE_URL)}">{badge(code)}</a>')
+                src = src.replace("<!--APPSTORE-->", f'<div class="get-app"><a class="store-badge" href="{html.escape(APP_STORE_URL)}">{badge(code)}</a><p class="android-soon">{ANDROID_NOTE}</p></div>')
             else:
                 src = src.replace("<!--APPSTORE-->", '<span class="store soon"><span><small>Coming soon to the</small>App Store</span></span>')
             title, desc, body = src.split("\n---\n", 2)
