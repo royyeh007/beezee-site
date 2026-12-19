@@ -26,8 +26,27 @@ SETTINGS = {
     "[POSTAL ADDRESS]": "",
     "[DATE]": "",  # effective date, e.g. "December 13, 2026"
 }
-APP_STORE_URL = ""  # set on launch day; until then the page says "Coming soon"
+APP_ID = "6844780230"
+# No country in the link, so Apple opens each visitor's own App Store.
+APP_STORE_URL = f"https://apps.apple.com/app/id{APP_ID}"  # empty: the page says "Coming soon"
 # --------------------------------------------------------------------------
+
+# Apple's official "Download on the App Store" badge, in each page's language
+# (Apple doesn't allow a homemade one). Files from
+# https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/<locale>
+BADGE_LOCALE = {"en": "en-us", "es": "es-es", "fr": "fr-fr", "hi": "hi-in", "ja": "ja-jp",
+                "ko": "ko-kr", "ru": "ru-ru", "zh-Hans": "zh-cn", "zh-Hant": "zh-tw"}
+
+
+def badge(code: str) -> str:
+    local = f"badges/app-store-{BADGE_LOCALE[code]}.svg"
+    if (OUT / local).exists():
+        # each language's badge has its own width; keep its shape
+        w, h = (float(x) for x in re.search(r'<svg[^>]*\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"', (OUT / local).read_text()).groups())
+        src, width = local, round(w / h * 54)
+    else:
+        src, width = f"https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/{BADGE_LOCALE[code]}", 162
+    return f'<img src="{src}" alt="Download on the App Store" width="{width}" height="54">'
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "public"
@@ -110,6 +129,7 @@ def page(title: str, body: str, description: str, home: bool = False, code: str 
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:image" content="https://getbeezee.app/og.png">
 <meta name="theme-color" content="#FFC83D">
+{f'<meta name="apple-itunes-app" content="app-id={APP_ID}">' if APP_STORE_URL else ""}
 {detect}{alts}
 <link rel="icon" href="bee.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Fredoka.woff2" as="font" type="font/woff2" crossorigin>
@@ -180,7 +200,7 @@ def simple_pages() -> None:
         for name in ("index", "support", "family-sharing"):
             src = fill((ROOT / "content" / f"{name}.html").read_text())
             if APP_STORE_URL:
-                src = src.replace("<!--APPSTORE-->", f'<a class="store" href="{html.escape(APP_STORE_URL)}"><span><small>Download on the</small>App Store</span></a>')
+                src = src.replace("<!--APPSTORE-->", f'<a class="store-badge" href="{html.escape(APP_STORE_URL)}">{badge(code)}</a>')
             else:
                 src = src.replace("<!--APPSTORE-->", '<span class="store soon"><span><small>Coming soon to the</small>App Store</span></span>')
             title, desc, body = src.split("\n---\n", 2)
