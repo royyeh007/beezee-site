@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>BeeZee post files</title>
+<body style="font:14px system-ui;padding:12px">Loading…
+<script>
+(async () => {
+  const names = (new URLSearchParams(location.search).get('f') || '').split(',').filter(n => /^[\w.-]+$/.test(n));
+  if (!window.opener || !names.length) { document.body.textContent = 'Nothing to do.'; return; }
+  for (const n of names) {
+    const r = await fetch('/social/' + n);
+    const buf = await r.arrayBuffer();
+    window.opener.postMessage({ bz: 1, name: n, type: r.headers.get('Content-Type') || '', buf }, '*', [buf]);
+  }
+  window.opener.postMessage({ bz: 1, done: names.length }, '*');
+  window.close();
+})();
+</script>
