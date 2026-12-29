@@ -28,7 +28,9 @@ SETTINGS = {
 }
 APP_ID = "6844780230"
 # No country in the link, so Apple opens each visitor's own App Store.
-APP_STORE_URL = f"https://apps.apple.com/app/id{APP_ID}"  # empty: the page says "Coming soon"
+APP_PT = "128515233"  # App Store Connect provider token, for campaign links
+# Campaign link: App Store Connect > Analytics > Campaigns counts downloads per "ct" name.
+APP_STORE_URL = f"https://apps.apple.com/app/id{APP_ID}?pt={APP_PT}&ct=website&mt=8"  # empty: the page says "Coming soon"
 # --------------------------------------------------------------------------
 
 # Apple's official "Download on the App Store" badge, in each page's language
@@ -104,7 +106,9 @@ def switcher(name: str, code: str) -> str:
 
 REMEMBER = """<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-menu a');if(a)try{localStorage.setItem('bz-lang',a.getAttribute('data-lang'))}catch(_){}});</script>"""
 
-DETECT = """<script>(function(){try{if(localStorage.getItem('bz-lang'))return;var m={es:'es',fr:'fr',hi:'hi',ja:'ja',ko:'ko',ru:'ru'};var ls=navigator.languages||[navigator.language];for(var i=0;i<ls.length;i++){var l=(ls[i]||'').toLowerCase();if(l.indexOf('en')===0)return;if(l.indexOf('zh')===0){location.replace(/hant|tw|hk|mo/.test(l)?'zh-hant.html':'zh-hans.html');return;}var b=l.split('-')[0];if(m[b]){location.replace(m[b]+'.html');return;}}}catch(e){}})();</script>"""
+SRC = """<script>(function(){var m=/[?&]src=([a-z0-9-]{1,20})(&|$)/i.exec(location.search);if(!m)return;var ct='web-'+m[1].toLowerCase();document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function(a){a.href=a.href.replace(/ct=[^&]*/,'ct='+ct)})})})();</script>"""
+
+DETECT = """<script>(function(){try{if(localStorage.getItem('bz-lang'))return;var m={es:'es',fr:'fr',hi:'hi',ja:'ja',ko:'ko',ru:'ru'};var ls=navigator.languages||[navigator.language];for(var i=0;i<ls.length;i++){var l=(ls[i]||'').toLowerCase();if(l.indexOf('en')===0)return;if(l.indexOf('zh')===0){location.replace((/hant|tw|hk|mo/.test(l)?'zh-hant.html':'zh-hans.html')+location.search);return;}var b=l.split('-')[0];if(m[b]){location.replace(m[b]+'.html'+location.search);return;}}}catch(e){}})();</script>"""
 
 
 def page(title: str, body: str, description: str, home: bool = False, code: str = "en", name: str = "", js: str = "") -> str:
@@ -132,12 +136,12 @@ def page(title: str, body: str, description: str, home: bool = False, code: str 
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:image" content="https://getbeezee.app/og.png">
 <meta name="theme-color" content="#FFC83D">
-{f'<meta name="apple-itunes-app" content="app-id={APP_ID}">' if APP_STORE_URL else ""}
+{f'<meta name="apple-itunes-app" content="app-id={APP_ID}, affiliate-data=pt={APP_PT}&amp;ct=smartbanner">' if APP_STORE_URL else ""}
 {detect}{alts}
 <link rel="icon" href="bee.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-{APP_MODE if name == "family-sharing" else ""}{script}
+{APP_MODE if name == "family-sharing" else ""}{SRC if APP_STORE_URL else ""}{script}
 </head>
 <body class="{'home' if home else 'doc'}">
 {sprite.replace('</svg>', HEX_SYMBOL + '</svg>', 1)}
